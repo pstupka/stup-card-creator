@@ -30,7 +30,7 @@ Placeholder art (grey frame, letter icons, system fonts) is fine until milestone
 - [x] 0.4 Add Playwright and one smoke test that loads `/`.
 - [x] 0.5 Add vue-router with empty pages: Landing `/`, Gallery `/gallery`, Kind picker `/new`, Editor `/edit/:cardId`, Showcase `/showcase/:cardId`.
 - [x] 0.6 Add Pinia, with an empty store wired into the app.
-- [ ] 0.7 Add the colours from `docs/design/direction.md` as CSS variables, plus a base reset.
+- [x] 0.7 Add the colours from `docs/design/direction.md` as CSS variables, plus a base reset.
 - [ ] 0.8 Trim the "Status: planning" line in AGENTS.md. `package.json` is now the source of truth for the stack.
 - [ ] 0.9 CI workflow that runs lint, Vitest and Playwright (if chosen in Open questions).
 - [ ] 0.10 Add vue-i18n with `en` and `pl` message files. Every interface string goes through it from the first screen on; no hard-coded copy.

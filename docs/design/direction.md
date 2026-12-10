@@ -16,6 +16,8 @@ A craft table at night. Cards are made on a green self-healing cutting mat, and 
 | Selection | `#7fd1ff` sky blue, reserved for selection, guides and alignment hints |
 | Primary action (Export PNG) | tangerine `#ff7a1a` with dark text `#241406`. White text on it fails WCAG AA. |
 
+**To revise during UI design:** secondary ink `#9fb3a6` on the mat `#2f6b4f` is 2.8:1, below WCAG AA (4.5:1 for body text). Until then it is used on the shell and panels only (5.9:1 or better). Pick a lighter secondary ink for the mat, or keep secondary text off it, and record the choice here.
+
 Rejected options, so nobody tries them again:
 - Warmer mat colours (olive, walnut, coral). The green mat stays.
 - A kraft-paper shell, which was chosen first and then dropped.

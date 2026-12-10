@@ -1,0 +1,18 @@
+/* Craft Cutting Mat palette. Source of truth: docs/design/direction.md. */
+:root {
+    --color-mat: #2f6b4f;
+    --color-grid: #bfe4cd;
+    --color-shell: #2a2724;
+    --color-panel: #34302c;
+    --color-panel-border: #47413a;
+    --color-ink: #e4efe8;
+    /* Secondary ink is 2.8:1 on the mat, below WCAG AA: use it on the shell and panels only. */
+    --color-ink-secondary: #9fb3a6;
+
+    /* Reserved for selection, guides and alignment hints. Use for nothing else. */
+    --color-selection: #7fd1ff;
+
+    /* Primary action (Export PNG). Text on it must be --color-action-ink: white fails WCAG AA. */
+    --color-action: #ff7a1a;
+    --color-action-ink: #241406;
+}
