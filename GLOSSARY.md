@@ -109,6 +109,10 @@ _Avoid_: level, tier
 The language of the words the app itself prints on a **Card**'s face, such as "Weakness", chosen per **Card**. What the user writes stays as written.
 _Avoid_: locale, card locale, translation
 
+**Interface language**:
+The language of the app's own screens, English or Polish, chosen once for the whole app. It sets the starting **Card language** of a new **Card** but never changes an existing one.
+_Avoid_: locale, UI locale, app language
+
 **Theme**:
 A **Card**'s visual styling: frame color, background, and typography, given by a **Ready-made Theme** plus any of those the user changed.
 _Avoid_: skin, style
