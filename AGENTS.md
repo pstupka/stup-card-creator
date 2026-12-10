@@ -27,5 +27,6 @@ Every commit, branch, tag, and pull request reads as the user's own work. Commit
 Each task in `docs/build-plan.md` gets its own branch and pull request:
 
 - Branch off an up-to-date `master`, named `task/<id>-<short-slug>` (for example `task/1.18-card-schema`).
+- Before opening the PR, run the `code-review` skill at `high` on the branch diff. Fix every finding you confirm, rerun the checks, and list what the review found and what you fixed in the PR description.
 - Open one PR into `master` per task, titled `<id> <task summary>`. The PR also ticks the task's box in `docs/build-plan.md`.
 - The user reviews and merges. Start the next task from `master` after the merge.
