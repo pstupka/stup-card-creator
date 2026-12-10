@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<!--
+  PROTOTYPE — throwaway. Step 4 of the build order: the Layout prototype.
+  Question: does arranging a Card in Layout mode feel right, and does the
+  Remove → Set-aside tray → Put back / Delete, Add, and Reset to Preset model hold up?
+  The <script id="layout-model"> block is the pure, liftable part. Everything else is shell.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PROTOTYPE · Layout mode · StupCard Creator</title>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#2a2724;--panel:#34302c;--line:#47413a;--ink:#e4efe8;--ink2:#9fb3a6;--acc:#ff7a1a;--accInk:#241406;--mat:#2f6b4f;--grid:#bfe4cd;--sel:#7fd1ff}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:Rubik,system-ui,sans-serif;background:var(--bg);color:var(--ink);overflow:hidden;display:grid;grid-template-rows:auto 64px 1fr}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--sel);outline-offset:2px}
+
+/* prototype chrome */
+.proto{background:#1d1b19;border-bottom:1px dashed #5a534b;padding:8px 20px;font-size:13px;color:var(--ink2);display:flex;gap:14px;align-items:baseline}
+.proto b{color:#ffd27a;letter-spacing:.06em;font-size:12px}
+.proto span{flex:1}
+
+/* editor top bar */
+.top{display:flex;align-items:center;gap:6px;padding:0 20px;border-bottom:1px solid var(--line)}
+.back{color:var(--ink2);font-size:15px;margin-right:14px}
+.title{font-weight:800;font-size:20px;margin-right:18px}
+.seg{display:flex;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:3px}
+.seg b{padding:6px 16px;border-radius:7px;font-size:14px;font-weight:500;color:var(--ink2)}
+.seg b.on{background:var(--ink);color:var(--bg)}
+.sp{flex:1}
+.tb{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 10px;border-radius:8px;font-size:12px;color:var(--ink);min-width:58px}
+.tb svg{width:20px;height:20px}
+.tb:hover:not(:disabled){background:var(--panel)}
+.tb:disabled{opacity:.35;cursor:default}
+.tb.export{background:var(--acc);color:var(--accInk);font-weight:700;margin-left:8px;padding:6px 14px}
+.addwrap{position:relative}
+.catalogue{position:absolute;top:56px;right:0;width:330px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;box-shadow:0 18px 40px rgba(0,0,0,.45);z-index:50;display:none}
+.catalogue.open{display:block}
+.catalogue h4{font-size:12px;color:var(--ink2);font-weight:500;margin:8px 4px 6px;text-transform:uppercase;letter-spacing:.06em}
+.catalogue .grid{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.catalogue button{text-align:left;padding:7px 9px;border-radius:7px;font-size:14px}
+.catalogue button:hover{background:#403b36}
+
+/* main */
+.main{display:grid;grid-template-columns:1fr 400px;min-height:0}
+.mat{position:relative;margin:16px;border-radius:22px;background-color:var(--mat);overflow:hidden}
+.stage{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%)}
+.litgrid{position:absolute;inset:0;pointer-events:none;
+ background-image:linear-gradient(rgba(190,228,205,.5) 1px,transparent 1px),linear-gradient(90deg,rgba(190,228,205,.5) 1px,transparent 1px),linear-gradient(rgba(190,228,205,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(190,228,205,.16) 1px,transparent 1px);
+ background-size:calc(var(--cw)/10) calc(var(--ch)/10),calc(var(--cw)/10) calc(var(--ch)/10),calc(var(--cw)/40) calc(var(--ch)/40),calc(var(--cw)/40) calc(var(--ch)/40);
+ background-position:var(--gx) var(--gy)}
+
+.card{position:relative;isolation:isolate;z-index:0;border-radius:3.6% / 2.6%;background:#f2b43a;box-shadow:0 18px 40px rgba(0,0,0,.4);overflow:hidden;container-type:inline-size;color:#2a1a0c;user-select:none}
+.card::before{content:"";position:absolute;inset:2.2%;border-radius:2.5% / 1.8%;background:linear-gradient(#ffe6a6,#ffd47a);pointer-events:none}
+.el{position:absolute;cursor:grab;touch-action:none}
+.el:hover{outline:1px dashed rgba(42,26,12,.35)}
+.el.dragging{cursor:grabbing}
+.el > .in{width:100%;height:100%;overflow:hidden}
+
+/* element looks (font sizes in cqw so they scale with the card) */
+.k-name .in{font-weight:800;font-size:7cqw;display:flex;align-items:center;white-space:nowrap}
+.k-hp .in{font-weight:800;font-size:5.6cqw;color:#b3261e;display:flex;align-items:center;justify-content:flex-end;gap:.6cqw}
+.k-hp small{font-size:3cqw}
+.k-stage .in{font-size:2.6cqw;font-weight:700;letter-spacing:.08em;display:flex;align-items:center}
+.k-stage .in span{background:#2a1a0c;color:#ffe6a6;border-radius:99px;padding:.3cqw 2cqw}
+.k-type .in{display:grid;place-items:center}
+.k-art .in{border-radius:1.4cqw;border:1cqw solid #c98b1e;background:linear-gradient(160deg,#ffb36b,#ff8a5b 45%,#7a4bd1)}
+.k-art svg,.k-type svg{width:100%;height:100%;display:block}
+.k-attack .in{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:2cqw;border-bottom:.3cqw solid rgba(42,26,12,.25);padding:0 1cqw}
+.k-attack .cost{display:flex;gap:.8cqw}
+.k-attack .cost i{width:4.2cqw;height:4.2cqw;border-radius:50%;background:#e2552d;display:block;border:.4cqw solid #fff3d6}
+.k-attack .nm{font-weight:700;font-size:4.6cqw}
+.k-attack .txt{display:block;font-weight:400;font-size:2.8cqw;line-height:1.2}
+.k-attack .dmg{font-weight:800;font-size:5.6cqw}
+.k-ability .in{font-size:3cqw;line-height:1.25;padding:0 1cqw}
+.k-ability .in b{color:#b3261e;margin-right:1cqw}
+.k-wrr .in{display:grid;grid-template-columns:1fr 1fr 1fr;font-size:2.6cqw;text-align:center;align-items:center;background:rgba(255,255,255,.4);border-radius:1cqw}
+.k-wrr .in span b{display:block;font-size:3.2cqw}
+.k-flavor .in{font-style:italic;font-size:3cqw;line-height:1.3;padding:1cqw 2cqw;border:.3cqw solid rgba(42,26,12,.3);border-radius:1cqw}
+.k-rarity .in{display:grid;place-items:center;font-size:4cqw}
+.k-free .in{font-size:4cqw;font-weight:500;display:flex;align-items:center;justify-content:center;text-align:center}
+.k-banner .in{background:#b3261e;color:#fff3d6;font-weight:800;font-size:4.4cqw;display:grid;place-items:center;clip-path:polygon(0 0,100% 0,96% 50%,100% 100%,0 100%,4% 50%)}
+.k-bubble .in{background:#fff;border:.5cqw solid #2a1a0c;border-radius:5cqw;font-size:3.6cqw;font-weight:500;display:grid;place-items:center;text-align:center;padding:0 2cqw;overflow:visible}
+.k-sparkles .in{position:relative;color:#fff;font-size:5cqw;text-shadow:0 0 .6cqw #c98b1e}
+.k-sparkles .in i{position:absolute;font-style:normal}
+.k-stars .in{font-size:3.8cqw;font-weight:700;display:flex;align-items:center;gap:1.5cqw}
+.k-stars .in span{color:#e2552d;letter-spacing:.3cqw}
+.k-signature .in{font-family:Caveat,cursive;font-size:7cqw;color:#2b3a8a;display:flex;align-items:center}
+.k-sash .in{background:#2a1a0c;color:#ffd27a;font-weight:800;font-size:3.6cqw;letter-spacing:.2em;display:grid;place-items:center}
+.k-dex .in{font-size:2.6cqw;background:rgba(255,255,255,.45);border-radius:99px;display:flex;align-items:center;justify-content:center;font-weight:500}
+.k-picture .in{border:.5cqw dashed rgba(42,26,12,.5);border-radius:1.5cqw;display:grid;place-items:center;font-size:3cqw;color:rgba(42,26,12,.7);background:rgba(255,255,255,.3)}
+.k-divider .in{display:flex;align-items:center}.k-divider .in::before{content:"";flex:1;height:.6cqw;background:#2a1a0c;border-radius:99px}
+.empty{opacity:.45;font-style:italic}
+
+/* overlay: selection, handles, guides, hints — never part of Export */
+.overlay{position:absolute;inset:0;pointer-events:none;z-index:1}
+.selbox{position:absolute;outline:2px solid var(--sel);outline-offset:1px}
+.h{position:absolute;width:14px;height:14px;background:var(--sel);border:2px solid #0e2a3a;border-radius:3px;pointer-events:auto}
+.h.rs{right:-9px;bottom:-9px;cursor:nwse-resize}
+.h.rt{left:50%;top:-30px;margin-left:-7px;border-radius:50%;cursor:grab}
+.h.rt::after{content:"";position:absolute;left:3px;top:12px;width:2px;height:16px;background:var(--sel)}
+.guide{position:absolute;background:var(--sel)}
+.guide.x{top:-24px;bottom:-24px;width:1px}
+.guide.y{left:-24px;right:-24px;height:1px}
+.hint{position:absolute;background:var(--sel);color:#0e2a3a;font-size:13px;font-weight:700;padding:3px 9px;border-radius:6px;white-space:nowrap;transform:translate(-50%,-100%)}
+.selbar{position:absolute;display:flex;gap:2px;background:#1f1d1b;border:1px solid var(--line);border-radius:10px;padding:4px;pointer-events:auto;transform:translateX(-50%);box-shadow:0 10px 24px rgba(0,0,0,.4);z-index:5}
+.selbar button{font-size:13px;padding:6px 10px;border-radius:7px;color:var(--ink);white-space:nowrap}
+.selbar button:hover:not(:disabled){background:var(--panel)}
+.selbar button:disabled{opacity:.35;cursor:default}
+
+/* Set-aside tray */
+.tray{position:absolute;left:16px;bottom:16px;width:280px;background:rgba(31,29,27,.92);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.tray h3{font-size:14px;font-weight:700;margin-bottom:4px}
+.tray p{font-size:13px;color:var(--ink2)}
+.tray ul{list-style:none;max-height:180px;overflow:auto}
+.tray li{display:flex;align-items:center;gap:6px;padding:5px 0;border-top:1px solid var(--line);font-size:13px}
+.tray li span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tray li button{padding:4px 8px;border-radius:6px;border:1px solid var(--line);font-size:12px}
+.tray li button:hover{background:var(--panel)}
+.tray li button.del{color:#ffb4a6}
+.toast{position:absolute;right:20px;bottom:20px;background:#1f1d1b;border:1px solid var(--line);padding:8px 14px;border-radius:10px;font-size:14px;opacity:0;transition:opacity .2s}
+.toast.on{opacity:1}
+
+/* side panel: prototype only */
+.side{border-left:1px dashed #5a534b;background:#1d1b19;overflow:auto;padding:16px 18px;font-size:14px}
+.side h2{font-size:13px;color:#ffd27a;letter-spacing:.06em;text-transform:uppercase;margin:4px 0 8px}
+.just{background:var(--panel);border:1px solid var(--sel);padding:8px 10px;border-radius:6px;margin-bottom:16px;min-height:38px}
+.tabs{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px}
+.tabs button{font-size:12px;padding:5px 8px;border:1px solid var(--line);border-radius:6px;color:var(--ink2)}
+.tabs button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.scen p{color:var(--ink2);line-height:1.4;margin-bottom:8px}
+.scen ol{list-style:none;display:flex;flex-direction:column;gap:4px;margin-bottom:18px}
+.scen li button{width:100%;text-align:left;padding:7px 10px;border:1px solid var(--line);border-radius:7px;font-size:13px}
+.scen li.done button{opacity:.45;text-decoration:line-through}
+.scen li.next button{border-color:var(--sel);background:#24323a}
+.scen li.watch{color:#ffd27a;font-size:13px;padding:2px 2px 6px}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th{text-align:left;color:var(--ink2);font-weight:500;padding:4px 4px;border-bottom:1px solid var(--line)}
+td{padding:4px;border-bottom:1px solid #2e2a27;vertical-align:top}
+tr.chg td{background:#24323a}
+tr.aside-row td{color:#ffd27a}
+.mono{font-variant-numeric:tabular-nums}
+.keys{color:var(--ink2);font-size:12px;line-height:1.6;margin-top:14px}
+.keys kbd{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:0 5px;font:inherit}
+</style>
+</head>
+<body>
+
+<div class="proto"><b>PROTOTYPE</b><span>Does arranging a Card in Layout mode feel right? Drag, resize and tilt Elements; Remove them to the Set-aside tray; Add from the catalogue; Reset to Preset and Undo. Nothing is saved. The right-hand panel is prototype-only.</span></div>
+
+<header class="top">
+  <span class="back">← Gallery</span>
+  <span class="title" id="cardName">Sir Snoozles</span>
+  <div class="seg"><b>Content</b><b class="on">Layout</b></div>
+  <span class="sp"></span>
+  <button class="tb" id="undoBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>Undo</button>
+  <button class="tb" id="redoBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 14 5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></svg>Redo</button>
+  <button class="tb" id="resetBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Reset to Preset</button>
+  <div class="addwrap">
+    <button class="tb" id="addBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>Add</button>
+    <div class="catalogue" id="catalogue"></div>
+  </div>
+  <button class="tb" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18"/></svg>Theme</button>
+  <button class="tb" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg>3D</button>
+  <button class="tb export" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v3h16v-3"/></svg>Export PNG</button>
+</header>
+
+<div class="main">
+  <div class="mat" id="mat">
+    <div class="litgrid"></div>
+    <div class="stage" id="stage">
+      <div class="card" id="card"></div>
+      <div class="overlay" id="overlay"></div>
+    </div>
+    <div class="tray" id="tray"></div>
+    <div class="toast" id="toast"></div>
+  </div>
+
+  <aside class="side">
+    <h2>Just happened</h2>
+    <div class="just" id="just">Nothing yet. Drag something on the Card.</div>
+    <h2>Walkthroughs</h2>
+    <div class="tabs" id="tabs"></div>
+    <div class="scen" id="scen"></div>
+    <h2>Behind the scenes: the Layout</h2>
+    <div id="stateView"></div>
+    <div class="keys">
+      <kbd>Alt</kbd> while dragging: move freely, no snapping ·
+      <kbd>←↑→↓</kbd> nudge (<kbd>Shift</kbd> = bigger step) ·
+      <kbd>Del</kbd> Remove ·
+      <kbd>Esc</kbd> clear Selection · <kbd>Tab</kbd> move between Elements ·
+      <kbd>Ctrl Z</kbd> Undo · <kbd>Ctrl Shift Z</kbd> Redo
+    </div>
+  </aside>
+</div>
+
+<!-- ============ The liftable part: pure, no DOM ============ -->
+<script id="layout-model">
+const LayoutModel = (() => {
+  // Units: percent of the card face (ADR 0002). x and w are % of width, y and h are % of height.
+  const GRID = 2.5;       // grid step the mat shows (minor lines)
+  const SNAP = 1.5;       // how close counts as "lined up"
+  const ROT_STEP = 15;    // rotation snaps to these when close
+  const ROT_SNAP = 3;
+
+  const clone = o => JSON.parse(JSON.stringify(o));
+
+  // The Monster Card "Classic" Preset: a starting set of Elements with their Placements.
+  const CLASSIC = {
+    name: 'Classic',
+    slots: [
+      { slot: 'stage',  kind: 'stage',  label: 'Stage strip',    place: { x: 5,  y: 2.5, w: 22, h: 3.5, rot: 0 } },
+      { slot: 'name',   kind: 'name',   label: 'Name',           place: { x: 5,  y: 6,   w: 58, h: 7,   rot: 0 } },
+      { slot: 'hp',     kind: 'hp',     label: 'HP',             place: { x: 63, y: 6.5, w: 21, h: 6,   rot: 0 } },
+      { slot: 'type',   kind: 'type',   label: 'Energy Type icon', place: { x: 86, y: 6.3, w: 9, h: 6.4, rot: 0 } },
+      { slot: 'art',    kind: 'art',    label: 'Artwork',        place: { x: 5,  y: 14,  w: 90, h: 38,  rot: 0 } },
+      { slot: 'atk1',   kind: 'attack', label: 'Attack',         place: { x: 5,  y: 54,  w: 90, h: 9,   rot: 0 } },
+      { slot: 'atk2',   kind: 'attack', label: 'Attack',         place: { x: 5,  y: 64,  w: 90, h: 9,   rot: 0 } },
+      { slot: 'wrr',    kind: 'wrr',    label: 'Weakness / Resistance / Retreat', place: { x: 5, y: 75, w: 90, h: 6, rot: 0 } },
+      { slot: 'flavor', kind: 'flavor', label: 'Flavor text',    place: { x: 5,  y: 83,  w: 80, h: 10,  rot: 0 } },
+      { slot: 'rarity', kind: 'rarity', label: 'Rarity mark',    place: { x: 88, y: 91,  w: 7,  h: 5,   rot: 0 } },
+    ],
+  };
+
+  const SAMPLE = {
+    stage: { text: 'BASIC' },
+    name: { text: 'Sir Snoozles' },
+    hp: { hp: 60 },
+    type: { type: 'Fire' },
+    art: {},
+    atk1: { name: 'Sunbeam Nap', cost: 1, damage: '20', text: '' },
+    atk2: { name: 'Midnight Zoomies', cost: 2, damage: '50', text: '' },
+    wrr: { weakness: 'Water ×2', resistance: '—', retreat: '●' },
+    flavor: { text: 'Sleeps 18 hours a day and is somehow still tired.' },
+    rarity: { mark: '●' },
+  };
+
+  // The Element catalogue (subset). size = default size when the Preset has no spot for it.
+  const CATALOGUE = [
+    { group: 'Card parts', kind: 'attack',   label: 'Attack',      size: [90, 9],  content: { name: 'New Attack', cost: 1, damage: '10', text: '' } },
+    { group: 'Card parts', kind: 'ability',  label: 'Ability',     size: [90, 9],  content: { name: 'New Ability', text: 'Describe what it does.' } },
+    { group: 'Card parts', kind: 'flavor',   label: 'Flavor text', size: [80, 10], content: { text: 'Something funny about them.' } },
+    { group: 'Card parts', kind: 'dex',      label: 'Dex-style info line', size: [80, 4], content: { text: 'Length 30 cm · Weight 4 kg · Loves: boxes' } },
+    { group: 'Basics',     kind: 'free',     label: 'Free text',   size: [50, 8],  content: { text: 'Your text' } },
+    { group: 'Basics',     kind: 'picture',  label: 'Picture',     size: [30, 20], content: {} },
+    { group: 'Badge',      kind: 'sash',     label: 'Corner sash', size: [44, 5],  content: { text: 'LIMITED' } },
+    { group: 'Decorations', kind: 'banner',  label: 'Banner',      size: [60, 7],  content: { text: 'WORLD\'S BEST NAPPER' } },
+    { group: 'Decorations', kind: 'bubble',  label: 'Speech bubble', size: [42, 11], content: { text: 'Five more minutes…' } },
+    { group: 'Decorations', kind: 'divider', label: 'Divider line', size: [80, 2], content: {} },
+    { group: 'Decorations', kind: 'sparkles', label: 'Sparkles',   size: [34, 20], content: {} },
+    { group: 'Marks',      kind: 'rarity',   label: 'Rarity mark', size: [7, 5],   content: { mark: '◆' } },
+    { group: 'Marks',      kind: 'signature', label: 'Signature',  size: [40, 7],  content: { text: 'Grandma' } },
+    { group: 'Fun extras', kind: 'stars',    label: 'Star rating', size: [50, 6],  content: { label: 'Naps', stars: 5 } },
+  ];
+  const catalogueItem = kind => CATALOGUE.find(c => c.kind === kind);
+
+  function initial() {
+    const elements = CLASSIC.slots.map((s, i) => ({
+      id: s.slot, kind: s.kind, presetSlot: s.slot,
+      content: clone(SAMPLE[s.slot]),
+      place: { ...clone(s.place), z: i + 1, where: 'face' },
+      landed: null, trayOrder: 0,
+    }));
+    return { preset: CLASSIC.name, elements, selection: null, past: [], future: [], nextId: 1, mergeKey: null, last: null };
+  }
+
+  // Human label for an Element, used in hints, the tray and history.
+  function labelOf(el) {
+    const c = el.content || {};
+    switch (el.kind) {
+      case 'attack': return `Attack "${c.name}"`;
+      case 'ability': return `Ability "${c.name}"`;
+      case 'name': return 'Name';
+      default: {
+        const slot = CLASSIC.slots.find(s => s.kind === el.kind);
+        return slot ? slot.label : (catalogueItem(el.kind) || {}).label || el.kind;
+      }
+    }
+  }
+
+  const onFace = s => s.elements.filter(e => e.place.where === 'face');
+  const maxZ = s => Math.max(0, ...onFace(s).map(e => e.place.z));
+  const find = (s, id) => s.elements.find(e => e.id === id);
+
+  // Every undoable change goes through here: snapshot the Elements, apply, describe.
+  function commit(s, describe, mutate, opts = {}) {
+    const next = clone({ ...s, past: [], future: [] });
+    next.past = s.past; next.future = [];
+    const before = clone(s.elements);
+    const changed = mutate(next) || [];
+    const merging = opts.mergeKey && s.mergeKey === opts.mergeKey;
+    next.past = merging ? s.past : [...s.past, { elements: before, label: describe }];
+    next.mergeKey = opts.mergeKey || null;
+    next.last = { text: describe, changed };
+    const sel = next.selection && find(next, next.selection);
+    if (!sel || sel.place.where !== 'face') next.selection = null;
+    return next;
+  }
+  const note = (s, text, changed = []) => ({ ...s, mergeKey: null, last: { text, changed } });
+
+  function addPlacement(s, kind) {
+    const same = onFace(s).filter(e => e.kind === kind).sort((a, b) => (a.place.y + a.place.h) - (b.place.y + b.place.h));
+    const slot = CLASSIC.slots.find(sl => sl.kind === kind);
+    if (slot && same.length === 0) return { ...clone(slot.place), how: 'where the Preset puts it' };
+    if (same.length) {
+      const lastOne = same[same.length - 1].place;
+      return { x: lastOne.x, y: lastOne.y + lastOne.h + 1, w: lastOne.w, h: lastOne.h, rot: 0, how: `under the last one` };
+    }
+    const [w, h] = catalogueItem(kind).size;
+    return { x: 50 - w / 2, y: 50 - h / 2, w, h, rot: 0, how: 'centred (the Preset has no spot for it)' };
+  }
+
+  function reduce(s, a) {
+    switch (a.type) {
+      case 'select': return { ...s, selection: a.id, mergeKey: null };
+      case 'clear': return { ...s, selection: null, mergeKey: null };
+
+      case 'place': {
+        const el = find(s, a.id);
+        return commit(s, a.label || `Moved ${labelOf(el)}`, n => {
+          Object.assign(find(n, a.id).place, a.place); return [a.id];
+        }, { mergeKey: a.mergeKey });
+      }
+
+      case 'remove': {
+        const el = find(s, a.id);
+        if (!el || el.place.where !== 'face') return s;
+        return commit(s, `Removed ${labelOf(el)} to the Set-aside tray`, n => {
+          const e = find(n, a.id); e.place.where = 'tray'; e.trayOrder = n.nextId++; return [a.id];
+        });
+      }
+
+      case 'putBack': {
+        const el = find(s, a.id);
+        return commit(s, `Put back ${labelOf(el)} where it was`, n => {
+          const e = find(n, a.id); e.place.where = 'face'; e.place.z = maxZ(n) + 1; n.selection = a.id; return [a.id];
+        });
+      }
+
+      case 'delete': {
+        const el = find(s, a.id);
+        if (el.place.where !== 'tray') return note(s, `Can't delete ${labelOf(el)} straight from the Card. Remove it first; deleting happens only in the Set-aside tray.`);
+        return commit(s, `Deleted ${labelOf(el)} for good`, n => {
+          n.elements = n.elements.filter(e => e.id !== a.id); return [];
+        });
+      }
+
+      case 'add': {
+        const item = catalogueItem(a.kind);
+        const id = `${a.kind}-${s.nextId}`;
+        const p = addPlacement(s, a.kind);
+        const { how, ...place } = p;
+        return commit(s, `Added ${item.label}, ${how}`, n => {
+          n.nextId++;
+          n.elements.push({ id, kind: a.kind, presetSlot: null, content: clone(item.content),
+            place: { ...place, z: maxZ(n) + 1, where: 'face' }, landed: clone(place), trayOrder: 0 });
+          n.selection = id; return [id];
+        });
+      }
+
+      case 'resetElement': {
+        const el = find(s, a.id);
+        const target = el.presetSlot ? CLASSIC.slots.find(sl => sl.slot === el.presetSlot).place : el.landed;
+        return commit(s, `Reset ${labelOf(el)} to ${el.presetSlot ? 'its Preset spot' : 'where it landed when added'}`, n => {
+          Object.assign(find(n, a.id).place, clone(target)); return [a.id];
+        });
+      }
+
+      case 'resetToPreset': {
+        return commit(s, `Reset to Preset "${CLASSIC.name}"`, n => {
+          const changed = [];
+          let tray = n.nextId;
+          CLASSIC.slots.forEach((sl, i) => {
+            let e = n.elements.find(x => x.presetSlot === sl.slot);
+            if (!e) { // deleted for good earlier: OPEN QUESTION — recreate with sample content?
+              e = { id: `${sl.slot}-again-${n.nextId++}`, kind: sl.kind, presetSlot: sl.slot,
+                content: clone(SAMPLE[sl.slot]), place: {}, landed: null, trayOrder: 0, recreated: true };
+              n.elements.push(e);
+            }
+            const before = JSON.stringify(e.place);
+            e.place = { ...clone(sl.place), z: i + 1, where: 'face' };
+            if (before !== JSON.stringify(e.place)) changed.push(e.id);
+          });
+          n.elements.filter(e => !e.presetSlot && e.place.where === 'face').forEach(e => {
+            e.place.where = 'tray'; e.trayOrder = tray++; changed.push(e.id);
+          });
+          n.nextId = tray + 1;
+          n.selection = null;
+          return changed;
+        });
+      }
+
+      case 'undo': {
+        if (!s.past.length) return note(s, 'Nothing to undo.');
+        const prev = s.past[s.past.length - 1];
+        const changed = diffIds(s.elements, prev.elements);
+        return { ...s, elements: clone(prev.elements), past: s.past.slice(0, -1),
+          future: [...s.future, { elements: clone(s.elements), label: prev.label }],
+          selection: null, mergeKey: null, last: { text: `Undid: ${prev.label}`, changed } };
+      }
+      case 'redo': {
+        if (!s.future.length) return note(s, 'Nothing to redo.');
+        const nxt = s.future[s.future.length - 1];
+        const changed = diffIds(s.elements, nxt.elements);
+        return { ...s, elements: clone(nxt.elements), future: s.future.slice(0, -1),
+          past: [...s.past, { elements: clone(s.elements), label: nxt.label }],
+          selection: null, mergeKey: null, last: { text: `Redid: ${nxt.label}`, changed } };
+      }
+      default: return s;
+    }
+  }
+
+  function diffIds(a, b) {
+    const ids = new Set([...a, ...b].map(e => e.id));
+    return [...ids].filter(id => JSON.stringify(a.find(e => e.id === id)) !== JSON.stringify(b.find(e => e.id === id)));
+  }
+
+  // ---- Snapping and plain-language hints (pure) ----
+  function targetsFor(axis, others) {
+    const lo = axis === 'x' ? 'x' : 'y', sz = axis === 'x' ? 'w' : 'h';
+    const t = [
+      { v: 50, type: 'centre', label: axis === 'x' ? 'Centred' : 'Centred top to bottom', card: true },
+      { v: 0, type: 'edge', label: axis === 'x' ? 'Against the left edge' : 'Against the top edge', card: true },
+      { v: 100, type: 'edge', label: axis === 'x' ? 'Against the right edge' : 'Against the bottom edge', card: true },
+    ];
+    others.forEach(o => {
+      const n = labelOf(o), p = o.place;
+      t.push({ v: p[lo], type: 'edge', label: null },
+             { v: p[lo] + p[sz], type: 'edge', label: null },
+             { v: p[lo] + p[sz] / 2, type: 'centre', label: `Centred on ${n}` });
+    });
+    return t;
+  }
+
+  function snapAxis(pos, size, targets) {
+    const anchors = [{ off: 0, type: 'edge' }, { off: size / 2, type: 'centre' }, { off: size, type: 'edge' }];
+    let best = null;
+    for (const an of anchors) for (const t of targets) {
+      if (an.type !== t.type) continue;
+      const d = t.v - (pos + an.off);
+      if (Math.abs(d) <= SNAP && (!best || Math.abs(d) < Math.abs(best.d))) best = { d, t };
+    }
+    if (best) return { pos: pos + best.d, guide: best.t.v, hint: best.t.label, card: !!best.t.card && best.t.type === 'centre' };
+    return { pos: Math.round(pos / GRID) * GRID, guide: null, hint: null };
+  }
+
+  // rect: {x,y,w,h}; others: Elements on the face except the moving one.
+  function snapMove(rect, others, free) {
+    if (free) return { x: rect.x, y: rect.y, guides: [], hint: null };
+    const sx = snapAxis(rect.x, rect.w, targetsFor('x', others));
+    const sy = snapAxis(rect.y, rect.h, targetsFor('y', others));
+    const guides = [];
+    if (sx.guide !== null) guides.push({ axis: 'x', v: sx.guide });
+    if (sy.guide !== null) guides.push({ axis: 'y', v: sy.guide });
+    let hint = [sx.hint, sy.hint].filter(Boolean).join(' · ') || null;
+    if (sx.card && sy.card) hint = 'Dead centre';
+    return { x: sx.pos, y: sy.pos, guides, hint };
+  }
+
+  function snapResize(rect, others, free) {
+    if (free) return { w: Math.max(3, rect.w), h: Math.max(2, rect.h), guides: [], hint: null };
+    const edgeOnly = ts => ts.filter(t => t.type === 'edge');
+    const one = (pos, ts) => {
+      let best = null;
+      for (const t of ts) { const d = t.v - pos; if (Math.abs(d) <= SNAP && (!best || Math.abs(d) < Math.abs(best.d))) best = { d, t }; }
+      return best ? { pos: pos + best.d, guide: best.t.v, hint: best.t.label } : { pos: Math.round(pos / GRID) * GRID, guide: null, hint: null };
+    };
+    const r = one(rect.x + rect.w, edgeOnly(targetsFor('x', others)));
+    const b = one(rect.y + rect.h, edgeOnly(targetsFor('y', others)));
+    let w = Math.max(3, r.pos - rect.x), h = Math.max(2, b.pos - rect.y);
+    const hints = [r.hint, b.hint].filter(Boolean);
+    const sameW = others.find(o => Math.abs(o.place.w - w) <= SNAP / 2);
+    if (!r.hint && sameW) { w = sameW.place.w; hints.unshift(`Same width as ${labelOf(sameW)}`); }
+    const guides = [];
+    if (r.guide !== null) guides.push({ axis: 'x', v: r.guide });
+    if (b.guide !== null) guides.push({ axis: 'y', v: b.guide });
+    return { w, h, guides, hint: hints.join(' · ') || null };
+  }
+
+  function snapRotate(deg, free) {
+    let d = ((deg + 180) % 360 + 360) % 360 - 180;
+    if (!free) {
+      const near = Math.round(d / ROT_STEP) * ROT_STEP;
+      d = Math.abs(near - d) <= ROT_SNAP ? near : Math.round(d);
+    }
+    return { rot: d, hint: rotationHint(d) };
+  }
+  function rotationHint(d) {
+    const r = Math.round(Math.abs(d));
+    if (r === 0) return 'Straight';
+    return `Tilted ${r}° ${d < 0 ? 'left' : 'right'}`;
+  }
+
+  return { initial, reduce, snapMove, snapResize, snapRotate, labelOf, CATALOGUE, PRESET: CLASSIC, GRID };
+})();
+</script>
+
+<!-- ============ Throwaway shell ============ -->
+<script>
+const M = LayoutModel;
+let S = M.initial();
+const $ = id => document.getElementById(id);
+const card = $('card'), overlay = $('overlay'), stage = $('stage');
+let cw = 0, ch = 0;
+
+function dispatch(a) { S = M.reduce(S, a); render(); }
+
+/* ---- sizing: Card scaled to fit the mat, 63×88 ---- */
+function fit() {
+  const m = $('mat').getBoundingClientRect();
+  ch = Math.min(m.height - 150, (m.width - 380) * 88 / 63, 760);
+  cw = ch * 63 / 88;
+  Object.assign(card.style, { width: cw + 'px', height: ch + 'px' });
+  Object.assign(stage.style, { width: cw + 'px', height: ch + 'px' });
+  // The grid runs across the whole mat from its top-left corner, not from the Card.
+  // One major line = 10 card units at the current zoom.
+  const matEl = $('mat');
+    matEl.style.setProperty('--cw', cw + 'px'); matEl.style.setProperty('--ch', ch + 'px');
+  matEl.style.setProperty('--gx', '0px'); matEl.style.setProperty('--gy', '0px');
+  renderOverlay();
+}
+addEventListener('resize', fit);
+
+/* ---- Element looks ---- */
+const flame = `<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#e2552d" stroke="#fff3d6" stroke-width="2.5"/><path d="M20 9c2 6 8 8 8 15a8 8 0 0 1-16 0c0-4 2-6 4-8 0 3 1 5 3 5-1-4 0-8 1-12z" fill="#ffe6a6"/></svg>`;
+const cat = `<svg viewBox="0 0 200 120" preserveAspectRatio="xMidYMid slice"><circle cx="160" cy="28" r="16" fill="#fff3a6" opacity=".9"/><ellipse cx="100" cy="98" rx="70" ry="26" fill="#3b2a5c" opacity=".35"/><path d="M45 92c0-26 24-40 55-40s55 14 55 40z" fill="#f2b43a"/><circle cx="78" cy="62" r="24" fill="#f2b43a"/><path d="M60 46l4-16 12 12zM88 42l8-14 4 17z" fill="#f2b43a"/><path d="M68 62q5 4 10 0M84 62q5 4 10 0" stroke="#2a1a0c" stroke-width="2.5" fill="none" stroke-linecap="round"/><text x="112" y="40" font-family="Rubik" font-weight="800" font-size="16" fill="#fff">z</text><text x="124" y="28" font-family="Rubik" font-weight="800" font-size="12" fill="#fff">z</text></svg>`;
+function inner(el) {
+  const c = el.content || {};
+  switch (el.kind) {
+    case 'stage': return `<span>${c.text}</span>`;
+    case 'name': return c.text;
+    case 'hp': return `<small>HP</small>${c.hp}`;
+    case 'type': return flame;
+    case 'art': return cat;
+    case 'attack': return `<span class="cost">${'<i></i>'.repeat(c.cost)}</span><span class="nm">${c.name}${c.text ? `<span class="txt">${c.text}</span>` : ''}</span><span class="dmg">${c.damage}</span>`;
+    case 'ability': return `<b>Ability</b><strong>${c.name}</strong> ${c.text}`;
+    case 'wrr': return `<span>weakness<b>${c.weakness}</b></span><span>resistance<b>${c.resistance}</b></span><span>retreat<b>${c.retreat}</b></span>`;
+    case 'flavor': return c.text;
+    case 'rarity': return c.mark;
+    case 'free': return c.text;
+    case 'banner': return c.text;
+    case 'bubble': return c.text;
+    case 'sparkles': return [[5, 10], [60, 0], [30, 45], [80, 55], [10, 70], [55, 80]].map(([x, y]) => `<i style="left:${x}%;top:${y}%">✦</i>`).join('');
+    case 'stars': return `${c.label} <span>${'★'.repeat(c.stars)}</span>`;
+    case 'signature': return c.text;
+    case 'sash': return c.text;
+    case 'dex': return c.text;
+    case 'picture': return 'Drop a Picture here';
+    case 'divider': return '';
+  }
+  return '';
+}
+
+/* ---- render ---- */
+function render() {
+  const face = S.elements.filter(e => e.place.where === 'face');
+  // Card
+  const existing = new Map([...card.children].map(n => [n.dataset.id, n]));
+  face.forEach(el => {
+    let n = existing.get(el.id);
+    if (!n) {
+      n = document.createElement('div');
+      n.dataset.id = el.id; n.tabIndex = 0;
+      n.className = `el k-${el.kind}`;
+      n.innerHTML = `<div class="in"></div>`;
+      n.addEventListener('pointerdown', onDown);
+      n.addEventListener('focus', () => { if (S.selection !== el.id && !dragging) dispatch({ type: 'select', id: el.id }); });
+      card.appendChild(n);
+    }
+    existing.delete(el.id);
+    n.firstChild.innerHTML = inner(el);
+    n.setAttribute('aria-label', M.labelOf(el));
+    placeNode(n, el.place);
+  });
+  existing.forEach(n => n.remove());
+  // keep DOM tab order = stacking order
+  face.sort((a, b) => a.place.z - b.place.z).forEach(el => card.appendChild(card.querySelector(`[data-id="${el.id}"]`)));
+  $('cardName').textContent = (S.elements.find(e => e.kind === 'name') || { content: { text: 'Untitled' } }).content.text;
+  $('undoBtn').disabled = !S.past.length; $('redoBtn').disabled = !S.future.length;
+  $('undoBtn').title = S.past.length ? `Undo: ${S.past[S.past.length - 1].label}` : '';
+  $('redoBtn').title = S.future.length ? `Redo: ${S.future[S.future.length - 1].label}` : '';
+  renderOverlay(); renderTray(); renderSide();
+  if (S.selection) { const n = card.querySelector(`[data-id="${S.selection}"]`); if (n && document.activeElement !== n && !dragging) n.focus({ preventScroll: true }); }
+}
+
+function placeNode(n, p) {
+  Object.assign(n.style, { left: p.x + '%', top: p.y + '%', width: p.w + '%', height: p.h + '%', transform: `rotate(${p.rot}deg)`, zIndex: p.z });
+}
+
+let live = null; // { place, guides, hint } during a gesture
+function renderOverlay() {
+  overlay.innerHTML = '';
+  const el = S.elements.find(e => e.id === S.selection && e.place.where === 'face');
+  if (!el) return;
+  const p = live ? { ...el.place, ...live.place } : el.place;
+  const box = document.createElement('div');
+  box.className = 'selbox';
+  Object.assign(box.style, { left: p.x + '%', top: p.y + '%', width: p.w + '%', height: p.h + '%', transform: `rotate(${p.rot}deg)` });
+  box.innerHTML = `<div class="h rs" title="Resize"></div><div class="h rt" title="Rotate"></div>`;
+  box.querySelector('.rs').addEventListener('pointerdown', e => startGesture(e, 'resize', el));
+  box.querySelector('.rt').addEventListener('pointerdown', e => startGesture(e, 'rotate', el));
+  overlay.appendChild(box);
+  if (live) {
+    live.guides.forEach(g => {
+      const d = document.createElement('div'); d.className = `guide ${g.axis}`;
+      d.style[g.axis === 'x' ? 'left' : 'top'] = g.v + '%'; overlay.appendChild(d);
+    });
+    if (live.hint) {
+      const h = document.createElement('div'); h.className = 'hint'; h.textContent = live.hint;
+      h.style.left = (p.x + p.w / 2) + '%'; h.style.top = `calc(${p.y}% - ${p.rot ? 40 : 10}px)`;
+      overlay.appendChild(h);
+    }
+  } else {
+    const bar = document.createElement('div'); bar.className = 'selbar';
+    bar.style.left = (p.x + p.w / 2) + '%';
+    const below = p.y + p.h < 86;
+    bar.style.top = below ? `calc(${p.y + p.h}% + 16px)` : `calc(${p.y}% - 58px)`;
+    bar.innerHTML = `<button data-a="remove">Remove</button><button data-a="resetElement">Reset</button>`;
+    bar.querySelectorAll('button').forEach(b => b.addEventListener('click', () => dispatch({ type: b.dataset.a, id: el.id })));
+    overlay.appendChild(bar);
+  }
+}
+
+function renderTray() {
+  const items = S.elements.filter(e => e.place.where === 'tray').sort((a, b) => a.trayOrder - b.trayOrder);
+  $('tray').innerHTML = `<h3>Set aside (${items.length})</h3>` + (items.length
+    ? `<ul>${items.map(e => `<li><span title="${M.labelOf(e)}">${M.labelOf(e)}</span><button data-a="putBack" data-id="${e.id}">Put back</button><button class="del" data-a="delete" data-id="${e.id}">Delete</button></li>`).join('')}</ul>`
+    : `<p>Removed Elements wait here with their content.</p>`);
+  $('tray').querySelectorAll('button').forEach(b => b.addEventListener('click', () => dispatch({ type: b.dataset.a, id: b.dataset.id })));
+}
+
+const r1 = v => Math.round(v * 10) / 10;
+function renderSide() {
+  $('just').textContent = S.last ? S.last.text : 'Nothing yet. Drag something on the Card.';
+  const changed = new Set(S.last ? S.last.changed : []);
+  const rows = [...S.elements].sort((a, b) => (a.place.where === b.place.where ? a.place.z - b.place.z : a.place.where === 'face' ? -1 : 1));
+  $('stateView').innerHTML = `
+    <p style="color:var(--ink2);margin-bottom:6px">Preset: <b style="color:var(--ink)">${S.preset}</b> · Selection: <b style="color:var(--ink)">${S.selection ? M.labelOf(S.elements.find(e => e.id === S.selection)) : 'none'}</b><br>
+    Undo: ${S.past.length ? `“${S.past[S.past.length - 1].label}” (${S.past.length} step${S.past.length > 1 ? 's' : ''})` : 'nothing'} · Redo: ${S.future.length}</p>
+    <table><tr><th>Element</th><th>Where</th><th>Placement (card %)</th><th>From Preset</th></tr>
+    ${rows.map(e => `<tr class="${changed.has(e.id) ? 'chg' : ''} ${e.place.where === 'tray' ? 'aside-row' : ''}"><td>${M.labelOf(e)}${e.recreated ? ' <i>(recreated)</i>' : ''}</td><td>${e.place.where === 'face' ? 'On Card' : 'Set aside'}</td>
+      <td class="mono">x ${r1(e.place.x)} · y ${r1(e.place.y)}<br>${r1(e.place.w)}×${r1(e.place.h)} · ${r1(e.place.rot)}° · z${e.place.z}</td><td>${e.presetSlot ? 'yes' : 'added'}</td></tr>`).join('')}
+    </table>`;
+}
+
+/* ---- gestures ---- */
+let dragging = false;
+function onDown(e) {
+  const id = e.currentTarget.dataset.id;
+  const el = S.elements.find(x => x.id === id);
+  if (S.selection !== id) dispatch({ type: 'select', id });
+  startGesture(e, 'move', el);
+}
+function startGesture(e, mode, el) {
+  e.preventDefault(); e.stopPropagation();
+  const node = card.querySelector(`[data-id="${el.id}"]`);
+  const start = { ...el.place }, sx = e.clientX, sy = e.clientY;
+  const others = S.elements.filter(o => o.place.where === 'face' && o.id !== el.id);
+  const rect = card.getBoundingClientRect();
+  const cx = rect.left + (start.x + start.w / 2) / 100 * cw, cy = rect.top + (start.y + start.h / 2) / 100 * ch;
+  const a0 = Math.atan2(sy - cy, sx - cx) * 180 / Math.PI;
+  let moved = false;
+  dragging = true; node.classList.add('dragging');
+  const move = ev => {
+    const dx = (ev.clientX - sx) / cw * 100, dy = (ev.clientY - sy) / ch * 100;
+    if (Math.abs(ev.clientX - sx) + Math.abs(ev.clientY - sy) > 3) moved = true;
+    if (!moved) return;
+    let place, r;
+    if (mode === 'move') {
+      r = M.snapMove({ x: start.x + dx, y: start.y + dy, w: start.w, h: start.h }, others, ev.altKey);
+      place = { x: clamp(r.x, -start.w / 2, 100 - start.w / 2), y: clamp(r.y, -start.h / 2, 100 - start.h / 2) };
+    } else if (mode === 'resize') {
+      r = M.snapResize({ x: start.x, y: start.y, w: start.w + dx, h: start.h + dy }, others, ev.altKey);
+      place = { w: r.w, h: r.h };
+    } else {
+      const a = Math.atan2(ev.clientY - cy, ev.clientX - cx) * 180 / Math.PI;
+      r = M.snapRotate(start.rot + (a - a0), ev.altKey);
+      place = { rot: r.rot };
+    }
+    live = { place, guides: r.guides || [], hint: r.hint };
+    placeNode(node, { ...start, ...place });
+    renderOverlay();
+  };
+  const up = () => {
+    removeEventListener('pointermove', move); removeEventListener('pointerup', up);
+    dragging = false; node.classList.remove('dragging');
+    const final = live && live.place; live = null;
+    const name = M.labelOf(el);
+    if (moved && final) dispatch({ type: 'place', id: el.id, place: final, label: mode === 'move' ? `Moved ${name}` : mode === 'resize' ? `Resized ${name}` : `Tilted ${name}` });
+    else renderOverlay();
+  };
+  addEventListener('pointermove', move); addEventListener('pointerup', up);
+}
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+
+card.addEventListener('pointerdown', e => { if (e.target === card) dispatch({ type: 'clear' }); });
+$('mat').addEventListener('pointerdown', e => { if (e.target === $('mat') || e.target === stage) dispatch({ type: 'clear' }); });
+
+/* ---- keyboard ---- */
+addEventListener('keydown', e => {
+  const mod = e.ctrlKey || e.metaKey;
+  if (mod && e.key.toLowerCase() === 'z') { e.preventDefault(); dispatch({ type: e.shiftKey ? 'redo' : 'undo' }); return; }
+  if (mod && e.key.toLowerCase() === 'y') { e.preventDefault(); dispatch({ type: 'redo' }); return; }
+  if (e.key === 'Escape') { $('catalogue').classList.remove('open'); dispatch({ type: 'clear' }); document.activeElement.blur(); return; }
+  const el = S.elements.find(x => x.id === S.selection);
+  if (!el) return;
+  const step = e.shiftKey ? 2.5 : 0.5;
+  const arrows = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, -step], ArrowDown: [0, step] };
+  if (arrows[e.key]) {
+    e.preventDefault();
+    const [dx, dy] = arrows[e.key];
+    dispatch({ type: 'place', id: el.id, place: { x: el.place.x + dx, y: el.place.y + dy }, label: `Nudged ${M.labelOf(el)}`, mergeKey: `nudge-${el.id}` });
+  } else if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); dispatch({ type: 'remove', id: el.id }); }
+});
+
+/* ---- top bar ---- */
+$('undoBtn').onclick = () => dispatch({ type: 'undo' });
+$('redoBtn').onclick = () => dispatch({ type: 'redo' });
+$('resetBtn').onclick = () => { dispatch({ type: 'resetToPreset' }); toast('Reset to Preset. Undo brings it all back.'); };
+const groups = [...new Set(M.CATALOGUE.map(c => c.group))];
+$('catalogue').innerHTML = groups.map(g => `<h4>${g}</h4><div class="grid">${M.CATALOGUE.filter(c => c.group === g).map(c => `<button data-kind="${c.kind}">${c.label}</button>`).join('')}</div>`).join('');
+$('catalogue').querySelectorAll('button').forEach(b => b.onclick = () => { $('catalogue').classList.remove('open'); dispatch({ type: 'add', kind: b.dataset.kind }); });
+$('addBtn').onclick = e => { e.stopPropagation(); $('catalogue').classList.toggle('open'); };
+document.addEventListener('pointerdown', e => { if (!e.target.closest('.addwrap')) $('catalogue').classList.remove('open'); });
+let tt; function toast(t) { $('toast').textContent = t; $('toast').classList.add('on'); clearTimeout(tt); tt = setTimeout(() => $('toast').classList.remove('on'), 2200); }
+
+/* ---- walkthroughs ---- */
+const moveName = { type: 'place', id: 'name', place: { x: 20, y: 44, rot: -8 }, label: 'Moved Name' };
+const SCENARIOS = [
+  { title: 'Remove & put back', text: 'The safety net. Removing never loses content, and Put back returns the Element to exactly where it was.',
+    steps: [
+      ['Select Attack "Midnight Zoomies"', { type: 'select', id: 'atk2' }],
+      ['Remove it', { type: 'remove', id: 'atk2' }],
+      ['watch', 'It waits in the Set-aside tray, bottom left, content kept.'],
+      ['Put it back', { type: 'putBack', id: 'atk2' }],
+      ['watch', 'Same spot, same size. It comes back on top of the stack and selected. Is that right?'],
+    ] },
+  { title: 'Reset with extras', text: 'Reset to Preset puts the Preset\'s Elements back and sends everything else to the tray. One Undo should bring it all back.',
+    steps: [
+      ['Add a Speech bubble', { type: 'add', kind: 'bubble' }],
+      ['watch', 'The Preset has no spot for it, so it lands centred and selected.'],
+      ['Add another Attack', { type: 'add', kind: 'attack' }],
+      ['watch', 'It lands under the last Attack, overlapping the Weakness row. Acceptable, or should things shift down?'],
+      ['Move Name onto the Artwork, tilted', moveName],
+      ['Reset to Preset', { type: 'resetToPreset' }],
+      ['watch', 'Name is home. The bubble and the third Attack are in the tray, not deleted.'],
+      ['Undo', { type: 'undo' }],
+    ] },
+  { title: 'Deleted, then Reset', text: 'Edge case: a Preset Element deleted for good, then Reset to Preset. The prototype recreates it with the sample content. Should it come back empty, with sample text, or not at all?',
+    steps: [
+      ['Remove Flavor text', { type: 'remove', id: 'flavor' }],
+      ['Delete it for good (from the tray)', { type: 'delete', id: 'flavor' }],
+      ['Reset to Preset', { type: 'resetToPreset' }],
+      ['watch', 'Flavor text is back, marked "(recreated)" in the table, with the sample line, not what the user had typed.'],
+      ['Undo twice', [{ type: 'undo' }, { type: 'undo' }]],
+    ] },
+  { title: 'Reset one Element', text: 'Reset in the floating bar puts one Element back: to its Preset spot, or for an added Element, where it landed when added.',
+    steps: [
+      ['Add Sparkles', { type: 'add', kind: 'sparkles' }],
+      ['Move them to the corner', s => ({ type: 'place', id: S.selection, place: { x: 62, y: 14, rot: 12 }, label: 'Moved Sparkles' })],
+      ['Reset (this Element)', s => ({ type: 'resetElement', id: S.elements.find(e => e.kind === 'sparkles').id })],
+      ['watch', 'Back to the centre where they landed. Now drag HP somewhere and press Reset on it: it goes to its Preset spot.'],
+    ] },
+  { title: 'Things that shouldn\'t work', text: 'Deleting straight from the Card is not allowed: the only way off the face is Remove. The Del key also means Remove.',
+    steps: [
+      ['Try to delete HP from the Card', { type: 'delete', id: 'hp' }],
+      ['watch', 'Refused, with a reason. Nothing changed and nothing to undo.'],
+    ] },
+];
+let scen = 0, stepAt = 0;
+function renderScen() {
+  $('tabs').innerHTML = SCENARIOS.map((s, i) => `<button class="${i === scen ? 'on' : ''}" data-i="${i}">${s.title}</button>`).join('');
+  $('tabs').querySelectorAll('button').forEach(b => b.onclick = () => { scen = +b.dataset.i; startScen(); });
+  const sc = SCENARIOS[scen];
+  let k = 0;
+  $('scen').innerHTML = `<p>${sc.text}</p><ol>${sc.steps.map(([label, act]) => {
+    if (label === 'watch') return `<li class="watch">↳ ${act}</li>`;
+    const i = k++; return `<li class="${i < stepAt ? 'done' : i === stepAt ? 'next' : ''}"><button data-i="${i}">${i + 1}. ${label}</button></li>`;
+  }).join('')}</ol><button class="tb" style="flex-direction:row;font-size:12px;border:1px solid var(--line)" id="restart">Start this walkthrough over</button>`;
+  $('restart').onclick = startScen;
+  $('scen').querySelectorAll('ol button').forEach(b => b.onclick = () => runStep(+b.dataset.i));
+}
+function startScen() { S = M.initial(); stepAt = 0; render(); renderScen(); }
+function runStep(i) {
+  const steps = SCENARIOS[scen].steps.filter(s => s[0] !== 'watch');
+  let act = steps[i][1];
+  if (typeof act === 'function') act = act(S);
+  (Array.isArray(act) ? act : [act]).forEach(a => dispatch(a));
+  stepAt = i + 1; renderScen();
+}
+
+fit(); render(); renderScen();
+</script>
+</body>
+</html>

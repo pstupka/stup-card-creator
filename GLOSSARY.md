@@ -1,0 +1,166 @@
+# StupCard Creator
+
+A browser tool for designing custom collectible monster cards: writing a card's content and arranging how it looks on the card face.
+
+## Card content
+
+**Card**:
+One custom collectible card of a single **Card Kind**, made of its content, its **Artwork**, its **Theme**, and its **Layout**. Users see it named **StupCard**; the domain term is **Card**.
+_Avoid_: Pokémon, item
+
+**Card Kind**:
+The category a **Card** belongs to: **Monster Card**, **Trainer Card**, or **Energy Card**. It decides the **Card**'s sample content and which **Presets** it is offered, but not which **Elements** it may have.
+_Avoid_: card type, category, supertype
+
+**Monster Card**:
+A **Card** representing a creature, typically with HP, a **Stage**, **Attacks**, **Abilities**, **Weakness**, **Resistance**, and **Retreat Cost**.
+_Avoid_: Pokémon card, creature card, character
+
+**Trainer Card**:
+A **Card** whose content is an **Effect**, played according to its **Trainer Subtype**.
+_Avoid_: spell, action card
+
+**Trainer Subtype**:
+The kind of **Trainer Card**: **Item**, **Supporter**, **Stadium**, or **Tool**.
+_Avoid_: trainer type, class
+
+**Item**:
+A **Trainer Card** that can be played any number of times per turn and is then discarded.
+_Avoid_: item card, consumable
+
+**Supporter**:
+A **Trainer Card** limited to one per turn and then discarded.
+_Avoid_: helper, character card
+
+**Stadium**:
+A **Trainer Card** that stays in play, affecting both players, until another **Stadium** replaces it.
+_Avoid_: field, arena, location
+
+**Tool**:
+A **Trainer Card** attached to a **Monster Card** whose **Effect** lasts while attached.
+_Avoid_: Tool Card, equipment, attachment
+
+**Energy Card**:
+A **Card** attached to a **Monster Card** to provide energy for paying **Energy Costs**; either **Basic Energy** or **Special Energy**.
+_Avoid_: mana, resource card
+
+**Basic Energy**:
+An **Energy Card** that provides one energy of a single **Energy Type** and has no **Effect**.
+_Avoid_: normal energy, plain energy
+
+**Special Energy**:
+An **Energy Card** with an **Effect**, which may change what energy it provides.
+_Avoid_: rare energy, custom energy
+
+**Effect**:
+The rules text of a **Trainer Card** or a **Special Energy**.
+_Avoid_: description, rules, ability
+
+**Artwork**:
+The user-supplied illustration shown on a **Card**.
+_Avoid_: image, picture, photo
+
+**Picture**:
+A user-supplied image placed on a **Card** as its own **Element**, separate from its **Artwork**.
+_Avoid_: sticker, image, photo, upload
+
+**Attack**:
+A named move on a **Monster Card** with an **Energy Cost**, optional damage, and optional effect text.
+_Avoid_: move, skill
+
+**Ability**:
+A named passive or triggered effect on a **Monster Card** that has no **Energy Cost**.
+_Avoid_: power, trait, passive
+
+**Energy Type**:
+One of the fixed elemental kinds (e.g. Fire, Water) that classify a **Monster Card** or **Basic Energy** and make up **Energy Costs**.
+_Avoid_: element, color, type (alone)
+
+**Energy Cost**:
+The list of **Energy Types** required to use an **Attack**.
+_Avoid_: cost (alone), price
+
+**Weakness**:
+The **Energy Type** that deals extra damage to a **Monster Card**.
+
+**Resistance**:
+The **Energy Type** that deals reduced damage to a **Monster Card**.
+
+**Retreat Cost**:
+The number of energy a **Monster Card** must discard to leave play.
+
+**Stage**:
+A **Monster Card**'s evolution level (Basic, Stage 1, Stage 2), optionally naming the card it evolves from.
+_Avoid_: level, tier
+
+**Theme**:
+A **Card**'s visual styling: frame color, background, and typography.
+_Avoid_: skin, style
+
+## Card face
+
+**Element**:
+One independently positionable piece of a **Card**'s face together with its content, such as its name, HP, **Artwork**, an **Attack**, a banner, or a **Picture**. Any **Element** can be added to or removed from any **Card**.
+_Avoid_: field, widget, component, block, custom element, extra, sticker
+
+**Placement**:
+Where an **Element** sits on the card face: position, size, rotation, **Layer**, and whether it is on the face or in the **Set-aside tray**.
+_Avoid_: box, position (alone), transform
+
+**Layer**:
+One of four named bands an **Element** is drawn in, from back to front: Background, Pictures, Decorations, Text. Within a **Layer**, **Elements** later in the **Card**'s list of **Elements** are drawn in front.
+_Avoid_: z-index, depth, stacking order, level
+
+**Layout**:
+The full set of **Placements** for every **Element** of a **Card**.
+_Avoid_: arrangement, design
+
+**Preset**:
+A named starting set of **Elements** with their **Placements**, offered for one **Card Kind**, that a **Card** can start from or be reset to.
+_Avoid_: template, theme
+
+## Workspace
+
+**Gallery**:
+The collection of all saved **Cards**.
+_Avoid_: library, deck, collection
+
+**Editor**:
+The workspace where one **Card**'s content, **Theme**, and **Layout** are changed.
+_Avoid_: designer, builder
+
+**Kind picker**:
+The step before the **Editor** where the user starts a new **Card** by choosing one sample **Card** per **Card Kind**.
+_Avoid_: template picker, wizard, new-card dialog
+
+**Content mode**:
+The **Editor** mode for writing the content of a **Card**'s **Elements** and adding or removing them, without moving them on the card face.
+_Avoid_: edit mode, form mode, text mode
+
+**Layout mode**:
+The **Editor** mode for changing a **Card**'s **Layout** by moving, resizing, rotating, and removing its **Elements**.
+_Avoid_: design mode, arrange mode, move mode
+
+**Selection**:
+The single **Element** currently chosen in **Layout mode**, which **Layout mode** actions apply to. There is at most one.
+_Avoid_: focus, active element, highlight
+
+**Set-aside tray**:
+The place beside the **Card** that holds **Elements** removed from the card face, content kept, until they are put back or deleted.
+_Avoid_: hidden tray, trash, bin, drawer, spares
+
+**Showcase**:
+The page where one **Card** is shown as a 3D object to tilt, spin, and admire, without editing it.
+_Avoid_: viewer, preview, 3D view, display stand
+
+**Card back**:
+The original design shown on the reverse of a **Card** in the **Showcase**.
+_Avoid_: reverse, back side
+
+**Backup**:
+A file containing **Cards**, including their **Artwork** and **Pictures**, that can be exported from and imported into the **Gallery**.
+_Avoid_: save file, dump
+
+**Export**:
+Rendering a single **Card** to an image file.
+_Avoid_: download, print

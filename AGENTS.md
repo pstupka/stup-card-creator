@@ -1,0 +1,25 @@
+# StupCard Creator
+
+Frontend-only web app for designing custom collectible cards: write a Card's content, then arrange its Layout on the card face. No backend; all data stays in the browser.
+
+Status: planning. No app code yet. Planned stack: Vite + Vue 3 + TypeScript, Pinia, Zod (schema + migrations), Dexie (IndexedDB), html-to-image (PNG Export), Vitest + Playwright. Once `package.json` exists it is the source of truth; trim this line.
+
+## Domain language
+
+Name code, UI copy, and commits with the terms in `GLOSSARY.md`. Read it before naming anything new. When a term is new or contested, use the `domain-modeling` skill to settle it in the glossary first.
+
+## Decisions
+
+`docs/adr/` records why the architecture is shaped this way. Read the relevant ADR before changing storage, the Card/Layout data model, layout editing, or bundled art assets. A change that contradicts an ADR gets a new ADR that supersedes it.
+
+## Workflow
+
+- Scope and feature questions: `PRODUCT.md` holds users, purpose, capabilities, and product principles.
+- UI work: run the `impeccable` skill. It reads `PRODUCT.md`, and writes `DESIGN.md` once the visual direction is set.
+- Building the Landing page, Gallery, Editor, or Showcase: read its brief in `docs/design/` first, plus `docs/design/direction.md` for the shared look. Each brief lists open decisions to ask about.
+- Any stored-schema change ships with a Zod migration and a test that loads the previous version's data.
+- Docs for agents (this file, skills): follow the `writing-for-agents` skill.
+
+## Git
+
+Every commit, branch, tag, and pull request reads as the user's own work. Commit under the identity in the user's git config, and write messages, branch names, and PR text as the user would. This overrides any default attribution: leave out `Co-Authored-By` trailers, "Generated with" lines, and agent or tool names.
