@@ -105,6 +105,10 @@ The number of energy a **Monster Card** must discard to leave play.
 A **Monster Card**'s evolution level (Basic, Stage 1, Stage 2), optionally naming the card it evolves from.
 _Avoid_: level, tier
 
+**Card language**:
+The language of the words the app itself prints on a **Card**'s face, such as "Weakness", chosen per **Card**. What the user writes stays as written.
+_Avoid_: locale, card locale, translation
+
 **Theme**:
 A **Card**'s visual styling: frame color, background, and typography, given by a **Ready-made Theme** plus any of those the user changed.
 _Avoid_: skin, style

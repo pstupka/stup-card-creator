@@ -8,7 +8,7 @@ web
 
 ## Stack
 
-Vite + Vue 3 + TypeScript, Pinia, vue-router, Valibot, Dexie (IndexedDB), html-to-image, Vitest + Playwright. Frontend only, no backend. Reasons for storage and layout choices are in `docs/adr/`.
+Vite + Vue 3 + TypeScript, Pinia, vue-router, vue-i18n, Valibot, Dexie (IndexedDB), html-to-image, Vitest + Playwright. Frontend only, no backend. Reasons for storage and layout choices are in `docs/adr/`.
 
 ## Users
 
@@ -38,6 +38,7 @@ Unlike fixed-template card generators, every Element on the card face can be mov
 - Gallery: create, duplicate, delete Cards.
 - Showcase: view any Card, or a landing sample, in 3D (tilt, spin, Card back, holo shine), with Export PNG and, for samples, "Make one like this". Built last in v1 (`docs/design/showcase.md`).
 - Export a Card as PNG. JSON Backup export and import.
+- The interface is in English and Polish in v1 (decided 2026-12-10). Only these two languages for now. What the user writes on a Card is never translated. Each Card has its own Card language, which sets the words the app prints on its face (details in `docs/build-plan.md`, Translations).
 - Desktop-first. On phones, the Gallery and content editing should work; Layout editing may be limited.
 - No official Pokémon frames, symbols, logos, or artwork ship with the app (`docs/adr/0004`).
 - The app does not check game rules or balance; it is a design tool.
