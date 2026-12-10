@@ -15,12 +15,11 @@ export default defineConfig({
     },
     projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],
     webServer: {
-        // CI tests the production build; locally the dev server starts faster.
+        // CI tests the production build (built in an earlier workflow step);
+        // locally the dev server starts faster.
         command: process.env.CI
-            ? `yarn build && yarn preview --port ${port} --strictPort`
+            ? `yarn preview --port ${port} --strictPort`
             : `yarn dev --port ${port} --strictPort`,
         url: `http://localhost:${port}`,
-        // CI builds the app first, which can take longer than the default 60s.
-        timeout: 180_000,
     },
 });

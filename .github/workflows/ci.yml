@@ -82,7 +82,8 @@ jobs:
                   cache: yarn
             - run: yarn install --frozen-lockfile
             - run: yarn playwright install --with-deps chromium
-            # CI=true (set by GitHub) makes Playwright test the production build.
+            - run: yarn build
+            # CI=true (set by GitHub) makes Playwright serve the build above with vite preview.
             - run: yarn test:e2e
             - uses: actions/upload-artifact@v7
               if: ${{ failure() }}
