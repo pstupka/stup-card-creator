@@ -8,7 +8,7 @@ Placeholder art (grey frame, letter icons, system fonts) is fine until milestone
 
 ## Open questions (ask before the task that needs them)
 
-- CI: run tests on push (GitHub Actions) or local only. Needed by 0.9.
+- CI: decided 2026-12-11. GitHub Actions on pull requests (opened, reopened, and every push to one); a newer push to the same pull request cancels its running workflow. Jobs: Prettier, ESLint (the repo config), TypeScript, Vitest, Playwright. Super-linter was considered and dropped.
 - Hosting and deploy target. Needed before the release milestone. Once chosen, check two things:
     - The host serves `index.html` for every path, so clean URLs like `/edit/:cardId` load (vue-router uses `createWebHistory`).
     - Stale tabs after a deploy. Every page except Landing is a lazy-loaded chunk with a hashed name. If the host deletes old chunks, a tab opened before the deploy gets a 404 on its next page change and the click does nothing. If so, reload on `vite:preloadError` / `router.onError` so the user lands on the new version.
@@ -32,7 +32,7 @@ Placeholder art (grey frame, letter icons, system fonts) is fine until milestone
 - [x] 0.6 Add Pinia, with an empty store wired into the app.
 - [x] 0.7 Add the colours from `docs/design/direction.md` as CSS variables, plus a base reset.
 - [x] 0.8 Trim the "Status: planning" line in AGENTS.md. `package.json` is now the source of truth for the stack.
-- [ ] 0.9 CI workflow (if chosen in Open questions) that runs lint, Vitest and Playwright.
+- [x] 0.9 CI workflow (if chosen in Open questions) that runs lint, Vitest and Playwright.
 - [ ] 0.10 Add vue-i18n with `en` and `pl` message files. Every interface string goes through it from the first screen on; no hard-coded copy.
 - [ ] 0.11 Test that fails when a message key exists in one language but not the other.
 
