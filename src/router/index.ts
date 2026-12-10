@@ -1,7 +1,7 @@
-import { createRouter, createWebHistory } from "vue-router";
+import { createRouter, createWebHistory, type RouteRecordRaw } from "vue-router";
 import LandingPage from "../pages/LandingPage.vue";
 
-export const routes = [
+export const routes: RouteRecordRaw[] = [
     { path: "/", name: "landing", component: LandingPage },
     { path: "/gallery", name: "gallery", component: () => import("../pages/GalleryPage.vue") },
     { path: "/new", name: "kind-picker", component: () => import("../pages/KindPickerPage.vue") },
