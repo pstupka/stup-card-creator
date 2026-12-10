@@ -2,7 +2,7 @@
 
 Frontend-only web app for designing custom collectible cards: write a Card's content, then arrange its Layout on the card face. No backend; all data stays in the browser.
 
-Status: planning. No app code yet. Planned stack: Vite + Vue 3 + TypeScript, Pinia, vue-router, Zod (schema + migrations), Dexie (IndexedDB), html-to-image (PNG Export), Vitest + Playwright. Once `package.json` exists it is the source of truth; trim this line.
+Status: planning. No app code yet. Planned stack: Vite + Vue 3 + TypeScript, Pinia, vue-router, Valibot (stored-data schemas; migrations are plain functions), Dexie (IndexedDB), html-to-image (PNG Export), Vitest + Playwright. Once `package.json` exists it is the source of truth; trim this line.
 
 ## Domain language
 
@@ -17,7 +17,7 @@ Name code, UI copy, and commits with the terms in `GLOSSARY.md`. Read it before 
 - Scope and feature questions: `PRODUCT.md` holds users, purpose, capabilities, and product principles.
 - UI work: run the `impeccable` skill. It reads `PRODUCT.md`, and writes `DESIGN.md` once the visual direction is set.
 - Building the Landing page, Gallery, Editor, or Showcase: read its brief in `docs/design/` first, plus `docs/design/direction.md` for the shared look. Each brief lists open decisions to ask about.
-- Any stored-schema change ships with a Zod migration and a test that loads the previous version's data.
+- Any stored-schema change ships with a migration, a Valibot schema for the new version, and a test that loads the previous version's data.
 - Docs for agents (this file, skills): follow the `writing-for-agents` skill.
 
 ## Git

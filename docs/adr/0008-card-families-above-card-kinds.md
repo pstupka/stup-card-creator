@@ -5,7 +5,7 @@ Cards are grouped into Card Families. Each Family has its own Card Kinds, sample
 ## Considered Options
 
 - **Flat: a new Family's cards as extra Card Kinds** ("Sports Card" next to Monster, Trainer and Energy): rejected. A sports set has its own sub-kinds, and Energy Types mean nothing on it.
-- **Store a Family id on every Card from v1:** rejected. v1 has only one Family, and a Zod migration that sets every existing Card to the Monster Family is cheap when the Sports Family arrives.
+- **Store a Family id on every Card from v1:** rejected. v1 has only one Family, and a migration that sets every existing Card to the Monster Family is cheap when the Sports Family arrives.
 - **Let a Card switch Family:** rejected. Elements are scoped by Family (ADR 0009), so switching would strand Elements that don't fit the new Family.
 
 ## Consequences

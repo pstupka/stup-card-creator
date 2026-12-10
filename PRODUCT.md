@@ -8,7 +8,7 @@ web
 
 ## Stack
 
-Vite + Vue 3 + TypeScript, Pinia, vue-router, Zod, Dexie (IndexedDB), html-to-image, Vitest + Playwright. Frontend only, no backend. Reasons for storage and layout choices are in `docs/adr/`.
+Vite + Vue 3 + TypeScript, Pinia, vue-router, Valibot, Dexie (IndexedDB), html-to-image, Vitest + Playwright. Frontend only, no backend. Reasons for storage and layout choices are in `docs/adr/`.
 
 ## Users
 

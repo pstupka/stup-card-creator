@@ -27,7 +27,7 @@ This is a working screen: the user is there to get a task done. Returning users 
 
 ## Constraints
 
-- The Backup format and storage follow `docs/adr/0001`. Importing data from an older version goes through Zod migrations.
+- The Backup format and storage follow `docs/adr/0001`. Importing data from an older version goes through migrations, checked with Valibot schemas.
 
 ## Open decisions
 
