@@ -1,14 +1,14 @@
-import { fileURLToPath } from 'node:url'
-import { defineConfig, mergeConfig } from 'vitest/config'
-import viteConfig from './vite.config.ts'
+import { fileURLToPath } from "node:url";
+import { defineConfig, mergeConfig } from "vitest/config";
+import viteConfig from "./vite.config.ts";
 
 export default mergeConfig(
-  viteConfig,
-  defineConfig({
-    test: {
-      environment: 'jsdom',
-      include: ['tests/**/*.{test,spec}.ts'],
-      root: fileURLToPath(new URL('./', import.meta.url)),
-    },
-  }),
-)
+    viteConfig,
+    defineConfig({
+        test: {
+            environment: "jsdom",
+            include: ["tests/**/*.{test,spec}.ts"],
+            root: fileURLToPath(new URL("./", import.meta.url)),
+        },
+    }),
+);

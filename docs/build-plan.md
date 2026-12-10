@@ -25,7 +25,7 @@ Placeholder art (grey frame, letter icons, system fonts) is fine until milestone
 - [x] 0.1 Scaffold Vite + Vue 3 + TypeScript (strict mode). `yarn dev` shows an empty page.
 - [x] 0.2 Add ESLint and Prettier (Vue's official configs), with package.json scripts.
 - [x] 0.3 Add Vitest and one passing test. `yarn test` runs it.
-- [ ] 0.4 Add Playwright and one smoke test that loads `/`.
+- [x] 0.4 Add Playwright and one smoke test that loads `/`.
 - [ ] 0.5 Add vue-router with empty pages: Landing `/`, Gallery `/gallery`, Kind picker `/new`, Editor `/edit/:cardId`, Showcase `/showcase/:cardId`.
 - [ ] 0.6 Add Pinia, with an empty store wired into the app.
 - [ ] 0.7 Add the colours from `docs/design/direction.md` as CSS variables, plus a base reset.
