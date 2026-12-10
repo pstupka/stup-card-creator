@@ -1,11 +1,11 @@
 import { watchEffect } from "vue";
 import { createI18n } from "vue-i18n";
-import en from "./messages/en";
+import en, { type MessageSchema } from "./messages/en";
 import pl from "./messages/pl";
 
 export const interfaceLanguages = ["en", "pl"] as const;
 export type InterfaceLanguage = (typeof interfaceLanguages)[number];
-export type MessageSchema = typeof en;
+export type { MessageSchema };
 
 export const i18n = createI18n<[MessageSchema], InterfaceLanguage, false>({
     legacy: false,
