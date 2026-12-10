@@ -23,3 +23,9 @@ Name code, UI copy, and commits with the terms in `GLOSSARY.md`. Read it before 
 ## Git
 
 Every commit, branch, tag, and pull request reads as the user's own work. Commit under the identity in the user's git config, and write messages, branch names, and PR text as the user would. This overrides any default attribution: leave out `Co-Authored-By` trailers, "Generated with" lines, and agent or tool names.
+
+Each task in `docs/build-plan.md` gets its own branch and pull request:
+
+- Branch off an up-to-date `master`, named `task/<id>-<short-slug>` (for example `task/1.18-card-schema`).
+- Open one PR into `master` per task, titled `<id> <task summary>`. The PR also ticks the task's box in `docs/build-plan.md`.
+- The user reviews and merges. Start the next task from `master` after the merge.

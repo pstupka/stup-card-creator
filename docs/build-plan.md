@@ -1,6 +1,6 @@
 # Build plan
 
-The v1 build, broken into small tasks. Each task is about one commit: small enough to finish, test and review on its own. Tick a box when its commit lands. Work top to bottom, since later tasks assume earlier ones. Coding starts only after the user says so.
+The v1 build, broken into small tasks. Each task is one branch and one pull request, small enough to finish, test and review on its own (branch and PR rules: AGENTS.md, Git). The PR ticks its own box. Work top to bottom, since later tasks assume earlier ones. Coding starts only after the user says so.
 
 Before a task, read the docs it names. Terms come from `GLOSSARY.md`; reasons come from `docs/adr/`. Any task that changes the stored schema ships with a migration, a Valibot schema and a test that loads the previous version's data (AGENTS.md).
 
