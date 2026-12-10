@@ -20,5 +20,7 @@ export default defineConfig({
             ? `yarn build && yarn preview --port ${port} --strictPort`
             : `yarn dev --port ${port} --strictPort`,
         url: `http://localhost:${port}`,
+        // CI builds the app first, which can take longer than the default 60s.
+        timeout: 180_000,
     },
 });
