@@ -8,7 +8,6 @@ Placeholder art (grey frame, letter icons, system fonts) is fine until milestone
 
 ## Open questions (ask before the task that needs them)
 
-- Lint and format tooling (ESLint, Prettier, Biome, or none). Needed by 0.2.
 - CI: run tests on push (GitHub Actions) or local only. Needed by 0.9.
 - Hosting and deploy target. Needed before the release milestone.
 - The route for a sample in the Showcase (for example `/showcase/sample/:sampleId`). Needed by 8.2.
@@ -24,7 +23,7 @@ Placeholder art (grey frame, letter icons, system fonts) is fine until milestone
 ## 0. Project setup
 
 - [x] 0.1 Scaffold Vite + Vue 3 + TypeScript (strict mode). `yarn dev` shows an empty page.
-- [ ] 0.2 Add the lint and format tooling picked in Open questions, with package.json scripts.
+- [x] 0.2 Add ESLint and Prettier (Vue's official configs), with package.json scripts.
 - [ ] 0.3 Add Vitest and one passing test. `yarn test` runs it.
 - [ ] 0.4 Add Playwright and one smoke test that loads `/`.
 - [ ] 0.5 Add vue-router with empty pages: Landing `/`, Gallery `/gallery`, Kind picker `/new`, Editor `/edit/:cardId`, Showcase `/showcase/:cardId`.
