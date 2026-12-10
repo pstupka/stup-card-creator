@@ -19,6 +19,7 @@ Name code, UI copy, and commits with the terms in `GLOSSARY.md`. Read it before 
 - Building the Landing page, Gallery, Editor, or Showcase: read its brief in `docs/design/` first, plus `docs/design/direction.md` for the shared look. Each brief lists open decisions to ask about.
 - Any stored-schema change ships with a migration, a Valibot schema for the new version, and a test that loads the previous version's data.
 - Tests (`tests/`, `e2e/`): the user approves every added or changed test in this chat before it goes into a PR. Show the test diff, say what each test checks, and wait for an explicit yes. A later edit to an approved test needs a fresh approval.
+- GitHub config (`.github/`: workflows and anything else there): the user approves every change in this chat before it is committed. Show the diff, say what it changes, and wait for an explicit yes.
 - Docs for agents (this file, skills): follow the `writing-for-agents` skill.
 
 ## Git
