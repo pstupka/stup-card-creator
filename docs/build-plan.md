@@ -9,7 +9,9 @@ Placeholder art (grey frame, letter icons, system fonts) is fine until milestone
 ## Open questions (ask before the task that needs them)
 
 - CI: run tests on push (GitHub Actions) or local only. Needed by 0.9.
-- Hosting and deploy target. Needed before the release milestone.
+- Hosting and deploy target. Needed before the release milestone. Once chosen, check two things:
+    - The host serves `index.html` for every path, so clean URLs like `/edit/:cardId` load (vue-router uses `createWebHistory`).
+    - Stale tabs after a deploy. Every page except Landing is a lazy-loaded chunk with a hashed name. If the host deletes old chunks, a tab opened before the deploy gets a 404 on its next page change and the click does nothing. If so, reload on `vite:preloadError` / `router.onError` so the user lands on the new version.
 - The route for a sample in the Showcase (for example `/showcase/sample/:sampleId`). Needed by 8.2.
 
 ## Translations (decided 2026-12-10)
