@@ -9,7 +9,9 @@ Placeholder art (grey frame, letter icons, system fonts) is fine until milestone
 ## Open questions (ask before the task that needs them)
 
 - CI: run tests on push (GitHub Actions) or local only. Needed by 0.9.
-- Hosting and deploy target. Needed before the release milestone.
+- Hosting and deploy target. Needed before the release milestone. Once chosen, check two things:
+    - The host serves `index.html` for every path, so clean URLs like `/edit/:cardId` load (vue-router uses `createWebHistory`).
+    - Stale tabs after a deploy. Every page except Landing is a lazy-loaded chunk with a hashed name. If the host deletes old chunks, a tab opened before the deploy gets a 404 on its next page change and the click does nothing. If so, reload on `vite:preloadError` / `router.onError` so the user lands on the new version.
 - The route for a sample in the Showcase (for example `/showcase/sample/:sampleId`). Needed by 8.2.
 
 ## Translations (decided 2026-12-10)
@@ -26,7 +28,7 @@ Placeholder art (grey frame, letter icons, system fonts) is fine until milestone
 - [x] 0.2 Add ESLint and Prettier (Vue's official configs), with package.json scripts.
 - [x] 0.3 Add Vitest and one passing test. `yarn test` runs it.
 - [x] 0.4 Add Playwright and one smoke test that loads `/`.
-- [ ] 0.5 Add vue-router with empty pages: Landing `/`, Gallery `/gallery`, Kind picker `/new`, Editor `/edit/:cardId`, Showcase `/showcase/:cardId`.
+- [x] 0.5 Add vue-router with empty pages: Landing `/`, Gallery `/gallery`, Kind picker `/new`, Editor `/edit/:cardId`, Showcase `/showcase/:cardId`.
 - [ ] 0.6 Add Pinia, with an empty store wired into the app.
 - [ ] 0.7 Add the colours from `docs/design/direction.md` as CSS variables, plus a base reset.
 - [ ] 0.8 Trim the "Status: planning" line in AGENTS.md. `package.json` is now the source of truth for the stack.
