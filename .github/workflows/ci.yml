@@ -1,0 +1,81 @@
+name: CI
+
+on:
+    push:
+
+# A new push to the same branch cancels the run still in progress.
+concurrency:
+    group: ci-${{ github.ref }}
+    cancel-in-progress: true
+
+permissions:
+    contents: read
+
+jobs:
+    format:
+        name: Prettier
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v7
+            - uses: actions/setup-node@v7
+              with:
+                  node-version-file: package.json
+                  cache: yarn
+            - run: yarn install --frozen-lockfile
+            - run: yarn format:check
+
+    lint:
+        name: ESLint
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v7
+            - uses: actions/setup-node@v7
+              with:
+                  node-version-file: package.json
+                  cache: yarn
+            - run: yarn install --frozen-lockfile
+            - run: yarn lint
+
+    typecheck:
+        name: TypeScript
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v7
+            - uses: actions/setup-node@v7
+              with:
+                  node-version-file: package.json
+                  cache: yarn
+            - run: yarn install --frozen-lockfile
+            - run: yarn typecheck
+
+    unit:
+        name: Vitest
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v7
+            - uses: actions/setup-node@v7
+              with:
+                  node-version-file: package.json
+                  cache: yarn
+            - run: yarn install --frozen-lockfile
+            - run: yarn test
+
+    e2e:
+        name: Playwright
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v7
+            - uses: actions/setup-node@v7
+              with:
+                  node-version-file: package.json
+                  cache: yarn
+            - run: yarn install --frozen-lockfile
+            - run: yarn playwright install --with-deps chromium
+            # CI=true (set by GitHub) makes Playwright test the production build.
+            - run: yarn test:e2e
+            - uses: actions/upload-artifact@v7
+              if: ${{ failure() }}
+              with:
+                  name: playwright-report
+                  path: playwright-report/
+                  retention-days: 14
