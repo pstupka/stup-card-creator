@@ -1,0 +1,11 @@
+# Prettier also skips everything in .gitignore.
+
+# Docs and design material, not app code
+docs/
+prototypes/
+*.md
+
+# Agent and tool files
+.claude/
+.impeccable/
+skills-lock.json

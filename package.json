@@ -14,8 +14,8 @@
     "test:watch": "vitest",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
-    "format": "prettier --write src/ tests/ *.ts *.json index.html",
-    "format:check": "prettier --check src/ tests/ *.ts *.json index.html"
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   },
   "dependencies": {
     "vue": "^3.5.46"
