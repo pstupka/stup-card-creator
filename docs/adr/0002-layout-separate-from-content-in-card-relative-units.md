@@ -4,5 +4,5 @@ A Card's content (name, Attacks, Abilities…) and its Layout (one Placement per
 
 ## Consequences
 
-- Reset-to-Preset and Presets themselves are just Layout swaps that leave content intact. Elements the Preset doesn't include go to the Set-aside tray with their content (ADR 0005).
+- Reset-to-Preset and Presets themselves are just Layout swaps that leave content intact. Elements the Preset doesn't include go to the Set-aside tray with their content (ADR 0009).
 - Persisted Layouts are part of the stored schema: changing the unit or shape needs a migration.

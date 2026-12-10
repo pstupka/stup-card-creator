@@ -1,6 +1,6 @@
 # StupCard Creator
 
-A browser tool for designing custom collectible monster cards: writing a card's content and arranging how it looks on the card face.
+A browser tool for designing custom collectible cards, monster cards first and other **Card Families** later: writing a card's content and arranging how it looks on the card face.
 
 ## Card content
 
@@ -8,8 +8,12 @@ A browser tool for designing custom collectible monster cards: writing a card's 
 One custom collectible card of a single **Card Kind**, made of its content, its **Artwork**, its **Theme**, and its **Layout**. Users see it named **StupCard**; the domain term is **Card**.
 _Avoid_: Pokémon, item
 
+**Card Family**:
+A group of **Card Kinds** that share one card game's vocabulary and **Elements**, such as the Monster Family (**Monster Card**, **Trainer Card**, **Energy Card**). A **Card** belongs to one **Card Family** for good.
+_Avoid_: card type, genre, game, theme
+
 **Card Kind**:
-The category a **Card** belongs to: **Monster Card**, **Trainer Card**, or **Energy Card**. It decides the **Card**'s sample content and which **Presets** it is offered, but not which **Elements** it may have.
+The category a **Card** belongs to within its **Card Family**: in the Monster Family, **Monster Card**, **Trainer Card**, or **Energy Card**. It decides the **Card**'s sample content and which **Presets** it is offered, but not which **Elements** it may have.
 _Avoid_: card type, category, supertype
 
 **Monster Card**:
@@ -73,11 +77,19 @@ A named passive or triggered effect on a **Monster Card** that has no **Energy C
 _Avoid_: power, trait, passive
 
 **Energy Type**:
-One of the fixed elemental kinds (e.g. Fire, Water) that classify a **Monster Card** or **Basic Energy** and make up **Energy Costs**.
+One of eleven fixed elemental kinds that classify a **Monster Card** or **Basic Energy** and make up **Energy Costs**: Grass, Fire, Water, Lightning, Psychic, Fighting, Darkness, Metal, Fairy, Dragon, and **Colorless**.
 _Avoid_: element, color, type (alone)
 
+**Colorless**:
+The neutral **Energy Type**, treated like any other **Energy Type**.
+_Avoid_: any, wildcard, normal
+
+**Energy Type defaults**:
+The starting name, icon, and frame color that picking an **Energy Type** gives a **Basic Energy**, and the starting frame color it gives a **Monster Card**. They are suggestions the user can change, not rules.
+_Avoid_: energy preset, type preset, Energy Type set
+
 **Energy Cost**:
-The list of **Energy Types** required to use an **Attack**.
+The **Energy Types** required to use an **Attack**. In v1 an **Energy Cost** repeats a single **Energy Type**.
 _Avoid_: cost (alone), price
 
 **Weakness**:
@@ -94,13 +106,17 @@ A **Monster Card**'s evolution level (Basic, Stage 1, Stage 2), optionally namin
 _Avoid_: level, tier
 
 **Theme**:
-A **Card**'s visual styling: frame color, background, and typography.
+A **Card**'s visual styling: frame color, background, and typography, given by a **Ready-made Theme** plus any of those the user changed.
 _Avoid_: skin, style
+
+**Ready-made Theme**:
+A named, never-changing set of **Theme** values offered for a **Card** to start from. A redesigned look is a new **Ready-made Theme**, never an edit of an old one.
+_Avoid_: preset, template, palette
 
 ## Card face
 
 **Element**:
-One independently positionable piece of a **Card**'s face together with its content, such as its name, HP, **Artwork**, an **Attack**, a banner, or a **Picture**. Any **Element** can be added to or removed from any **Card**.
+One independently positionable piece of a **Card**'s face together with its content, such as its name, HP, **Artwork**, an **Attack**, a banner, or a **Picture**. Each kind of **Element** is designed for some **Card Families** or for all of them, and fits any **Card** in those.
 _Avoid_: field, widget, component, block, custom element, extra, sticker
 
 **Placement**:

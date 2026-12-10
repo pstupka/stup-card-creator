@@ -2,7 +2,7 @@
 
 Frontend-only web app for designing custom collectible cards: write a Card's content, then arrange its Layout on the card face. No backend; all data stays in the browser.
 
-Status: planning. No app code yet. Planned stack: Vite + Vue 3 + TypeScript, Pinia, Zod (schema + migrations), Dexie (IndexedDB), html-to-image (PNG Export), Vitest + Playwright. Once `package.json` exists it is the source of truth; trim this line.
+Status: planning. No app code yet. Planned stack: Vite + Vue 3 + TypeScript, Pinia, vue-router, Zod (schema + migrations), Dexie (IndexedDB), html-to-image (PNG Export), Vitest + Playwright. Once `package.json` exists it is the source of truth; trim this line.
 
 ## Domain language
 

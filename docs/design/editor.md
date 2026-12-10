@@ -32,7 +32,11 @@ Approved 2026-12-10. The Kind picker uses the first three, one per Card Kind. Th
    - Attack: Overwater 30.
    - Flavor: "Thrives on neglect. Wilts the moment you care."
 
-Weakness, Resistance and Retreat Cost for the Monsters are filled in when the Energy Types are fixed.
+Weakness, Resistance and Retreat Cost (decided 2026-12-10):
+
+- Sir Snoozles: weak to Water, no Resistance, Retreat 2.
+- Captain Puddle: weak to Lightning, no Resistance, Retreat 1.
+- Fernando: weak to Fire, resists Water (−30), Retreat 2.
 
 ## Flow
 
@@ -56,13 +60,15 @@ From the Landing page ([landing.md](landing.md)), "Make a StupCard" leads to the
   - A Content | Layout switch.
   - Undo/Redo.
   - Add, which opens the Element catalogue in either mode. It's the same catalogue as the form's "Add Element".
-  - Theme, which opens a compact popover over the mat. Ready-made colour themes come first, with frame colour, background and font pickers below. The Card updates live, and the popover works in both modes.
+  - Theme, which opens a compact popover over the mat. Ready-made Themes come first, with frame colour, background and font pickers below. The Card updates live, and the popover works in both modes. A picker the user changes is stored as an override on top of the Ready-made Theme (`docs/adr/0007`).
+  - Card fonts: about 4 open-licence fonts, bundled with the app and never loaded from a CDN. There are no font uploads in v1.
   - 3D, which opens the Card in the Showcase ([showcase.md](showcase.md)). Closing it returns to the Editor unchanged.
   - Export PNG, the primary action.
   - Button look is set in [direction.md](direction.md) (icon over label).
 - **Form panel:** graphite, on the left, about 400px wide.
   - A Card section is pinned at the top, above the Element sections. It holds Card-level choices such as the Trainer Subtype (Item, Supporter, Stadium, Tool) or Basic vs Special Energy, as a segmented control that can be changed at any time. The Kind picker never asks for a subtype.
-  - One section per Element on the Card (`docs/adr/0005`). The panel keeps its own list order: it starts in the Preset's top-to-bottom order, newly added Elements go at the end, and sections can be dragged to reorder. Moving Elements on the Card never re-sorts the panel. Within a Layer, the panel order is also the drawing order (see below).
+  - The Card section also holds the Energy Type of a Monster Card or a Basic Energy. Picking one fills in its Energy Type defaults: a Basic Energy gets its name ("Fire Energy"), the large Energy Type icon Element and a frame colour, and a Monster Card gets a frame colour. The frame colour is stored as a Theme override (`docs/adr/0007`). Switching to another type later replaces only the values still at the previous type's default, so a renamed "Spicy Juice" stays "Spicy Juice". The switch can be undone. Energy Types are the fixed 11 in `GLOSSARY.md`; users can't add their own.
+  - One section per Element on the Card (`docs/adr/0009`). The panel keeps its own list order: it starts in the Preset's top-to-bottom order, newly added Elements go at the end, and sections can be dragged to reorder. Moving Elements on the Card never re-sorts the panel. Within a Layer, the panel order is also the drawing order (see below).
   - Each section holds only that Element's own fields. There are no disabled or irrelevant inputs. An Element with nothing to type (a divider line, say) still gets a short section for its options.
   - Each section has a Remove action, which sends the Element to the Set-aside tray with its content kept.
   - Each section has a small Layer control: Background, Pictures, Decorations or Text. Each kind of Element starts in a default Layer, such as Artwork in Pictures, a speech bubble in Decorations, or the name in Text. Within a Layer, sections lower in the panel are drawn in front, so dragging sections restacks them. This is the only way to restack. There is no stacking number and no Forward/Back on the Card (`docs/adr/0006`).
@@ -79,15 +85,15 @@ From the Landing page ([landing.md](landing.md)), "Make a StupCard" leads to the
   - While dragging, the Card shows plain-language hints next to the Element instead of coordinates. Guide lines appear when it lines up. Centring gets a short label too ("Centred", "Centred on Artwork"), but lining up with another Element's edge shows only the guide line, with no label (decided in the Layout prototype, 2026-12-10). While rotating a label like "Tilted 3° left" appears. Hints vanish when the gesture ends. No numeric x, y or width readout anywhere.
   - Snapping is on by default: Elements snap to the grid and to other Elements' edges and centres. Holding Alt (Option on Mac) while dragging moves freely.
   - Arrow keys nudge the Selection. Esc clears it.
-- **Element catalogue** (`docs/adr/0005`): every Element is optional, and any Element can be added to any Card, whatever its Card Kind. A Preset is only the starting set. The v1 catalogue, all original art (`docs/adr/0004`):
-  - **Card parts:** name, HP, Stage strip, Artwork, Attack, Ability, Weakness/Resistance/Retreat row, Energy Type icon, Energy cost row, flavor text, Effect, Trainer Subtype label. Each can be added more than once where that makes sense (Attacks, flavor text).
+- **Element catalogue** (`docs/adr/0009`): every Element is optional. Each kind of Element declares the Card Families it fits, and any Element that fits the Card's Family can be added to it, whatever its Card Kind. v1 has only the Monster Family, so the catalogue looks the same on every Card, but each definition still carries the label below. A Preset is only the starting set. The v1 catalogue, all original art (`docs/adr/0004`), with Monster-only Elements marked *(M)* and the rest fitting all Families:
+  - **Card parts:** name; HP *(M)*; Stage strip *(M)*; Artwork; Attack *(M)*; Ability *(M)*; Weakness/Resistance/Retreat row *(M)*; Energy Type icon *(M)*; Energy cost row *(M)*; flavor text; Effect *(M)*; Trainer Subtype label *(M)*. Each can be added more than once where that makes sense (Attacks, flavor text).
   - **Basics:** free text, a built-in icon (from the original icon set), and a Picture (a user image separate from the Artwork).
   - **Badge:** corner sash ("LIMITED", "PROMO").
   - **Decorations:** text banner or ribbon, speech bubble, thought bubble; divider lines, corner flourishes, inner frame; scatter packs (sparkles, hearts, paw prints, confetti).
-  - **Marks:** rarity mark (original symbols: dot, diamond, star, crown); handwriting-style signature; date or year stamp.
-  - **Fun extras:** star rating with a label ("Naps ★★★★★"); Dex-style info line ("Length 30 cm · Weight 4 kg · Loves: boxes").
+  - **Marks:** rarity mark *(M)* (original symbols: dot, diamond, star, crown); handwriting-style signature; date or year stamp *(M)*; serial number stamp ("07/99").
+  - **Fun extras:** star rating with a label ("Naps ★★★★★"); Dex-style info line *(M)* ("Length 30 cm · Weight 4 kg · Loves: boxes").
   - Parked for later: starburst, award rosette and round seal badges; washi tape; set number and credits line; stat bars; gift tag.
-- **Reset to Preset** is undoable instead of confirmed with a dialog. It puts back the Preset's Elements with their Placements and moves every other Element to the Set-aside tray (`docs/adr/0005`). A Preset Element that was deleted for good comes back with its default content, the Card Kind's sample (decided 2026-12-10).
+- **Reset to Preset** is undoable instead of confirmed with a dialog. It puts back the Preset's Elements with their Placements and moves every other Element to the Set-aside tray (`docs/adr/0009`). A Preset Element that was deleted for good comes back with its default content, the Card Kind's sample (decided 2026-12-10).
 - **Phones:** the Kind picker and Content mode work, with the form stacked under the Card. Layout mode is simplified: tap to select, drag to move, and the floating bar's Remove and Reset. There are no resize or rotate handles on phones.
 
 ## States and ranges
@@ -97,6 +103,7 @@ From the Landing page ([landing.md](landing.md)), "Make a StupCard" leads to the
   - HP: 10 to 340.
   - Attacks: 0 to 4, usually 1 or 2.
   - Abilities: 0 to 2.
+  - Energy Cost per Attack: one Energy Type, repeated 0 to 5 times. The form offers a type picker and a count, and doesn't allow mixed types in v1. The Card still stores the cost as a list of Energy Types, so mixed costs can come later without a migration.
   - Trainer Effect: up to about 400 characters.
   - Flavor text: 0 to 150 characters.
 - **Overflow:** text that overflows its Element shows a visible overflow mark. It is never silently clipped.
@@ -114,3 +121,4 @@ From the Landing page ([landing.md](landing.md)), "Make a StupCard" leads to the
 ## Open decisions (builder must not invent)
 
 - The icon family: Energy Type icons, rarity-mark symbols and the built-in icon set, drawn as one original family (`docs/adr/0004`). Its style is chosen from rendered sketches via `impeccable` during the Editor build. The prototype doesn't need it.
+- The Ready-made Themes, the 4 Card font faces and the interface typeface, all also chosen from sketches during the Editor build.

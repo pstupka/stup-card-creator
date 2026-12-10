@@ -8,7 +8,7 @@ web
 
 ## Stack
 
-Vite + Vue 3 + TypeScript, Pinia, Zod, Dexie (IndexedDB), html-to-image, Vitest + Playwright. Frontend only, no backend. Reasons for storage and layout choices are in `docs/adr/`.
+Vite + Vue 3 + TypeScript, Pinia, vue-router, Zod, Dexie (IndexedDB), html-to-image, Vitest + Playwright. Frontend only, no backend. Reasons for storage and layout choices are in `docs/adr/`.
 
 ## Users
 
@@ -16,7 +16,7 @@ The owner and their friends, making custom collectible cards for fun: jokes, gif
 
 ## Product Purpose
 
-Let someone go from an idea ("my cat as a Fire monster with a nap attack") to a finished, good-looking card image quickly, with full control over what the card says and where everything sits on it. Success: a friend can make a card they're proud to share without instructions, and their cards are still there next time.
+Let someone go from an idea ("my cat as a Fire monster with a nap attack") to a finished, good-looking card image quickly, with full control over what the card says and where everything sits on it. Success: a friend can make a card they're proud to share without instructions, and their cards are still there next time. Monster cards come first. Other Card Families, starting with sports cards in v4, come later (`docs/adr/0008`). v1's copy talks only about monster cards, with no "coming soon" teasers.
 
 ## Positioning
 
@@ -32,7 +32,7 @@ Unlike fixed-template card generators, every Element on the card face can be mov
 ## Capabilities and Constraints
 
 - Card Kinds: Monster Card, Trainer Card (Item, Supporter, Stadium, Tool), Energy Card (Basic, Special). Terms are defined in `GLOSSARY.md`.
-- Every piece of the card face is an Element with its own content: name, HP, Stage, Attacks, Abilities, Weakness, Resistance, Retreat Cost, Effect, flavor text, Artwork, plus decorations, badges, marks, icons and Pictures. Any Element can be added to or removed from any Card; the Card Kind's Preset only supplies the starting set (`docs/adr/0005`; catalogue in `docs/design/editor.md`).
+- Every piece of the card face is an Element with its own content: name, HP, Stage, Attacks, Abilities, Weakness, Resistance, Retreat Cost, Effect, flavor text, Artwork, plus decorations, badges, marks, icons and Pictures. Any Element that fits the Card's Family can be added to or removed from it; the Card Kind's Preset only supplies the starting set (`docs/adr/0009`; catalogue in `docs/design/editor.md`).
 - Free-form Layout editing: drag, resize, rotate, restack, remove each Element, including each Attack and Ability on its own. Presets per Card Kind.
 - Theme per Card: frame color, background, typography.
 - Gallery: create, duplicate, delete Cards.
@@ -42,6 +42,24 @@ Unlike fixed-template card generators, every Element on the card face can be mov
 - No official Pokémon frames, symbols, logos, or artwork ship with the app (`docs/adr/0004`).
 - The app does not check game rules or balance; it is a design tool.
 - Product name: **StupCard Creator** (chosen 2026-12-10). The interface calls each Card a "StupCard" (Make a StupCard, Your StupCards). An informal name and domain check on 2026-12-10 found no conflicts. The intended domain, if any, is stupcard.pl, which was unregistered then (details in `docs/design/landing.md`). This is not legal clearance.
+
+## Roadmap
+
+Decided 2026-12-10.
+
+- **v2:**
+  - The exported PNG also carries the Card's data, and optionally its original Artwork, in PNG text chunks. Dropping that PNG into the app reopens the Card, in the Editor or the Showcase. Chat apps that re-compress images strip the data, leaving a plain picture, which is acceptable. The embedded data is stored data: it needs migrations like any stored schema, and an ADR before it's built. v1 doesn't need to prepare for it beyond keeping the Card schema versioned.
+  - An editable Card back (`docs/design/showcase.md`).
+  - Mixed Energy Costs (several Energy Types in one cost). v1 already stores costs as lists.
+  - A per-Card holo shine toggle, at lowest priority.
+- **v3:** in the Showcase on phones, the Card follows the device's motion sensor.
+- **v4:** a Sports Card Family (`docs/adr/0008`).
+  - Card Kinds: Player Card (a person with stats) and Team Card (a team photo with a roster or record). Checklist and highlight cards are parked; a highlight card is a Player Card with a different Preset.
+  - One generic Family for every sport. The sport is content: the user types the team, position and stat labels. Presets ship sample stats for one or two sports.
+  - Sports-only Elements: team name, position, jersey number, season, stats table (label and value rows, optionally several season columns), Rookie badge. It reuses the all-Family Elements, such as the signature as an autograph, the corner sash, and the serial number stamp.
+  - Ready-made Themes stay one shared pool, and the Sports Family lists sporty ones first.
+  - The Kind picker gets a Family switch above the sample Cards, starting on Monster. The Landing page and Gallery changes are designed then.
+  - No real league, team or brand logos and no official sports-card designs ship (`docs/adr/0004`).
 
 ## Evidence on Hand
 

@@ -14,19 +14,25 @@ The Showcase is a page for admiring one StupCard as a physical object. The user 
 
 ## Content
 
-- **The Card:** large and centred on the mat. Dragging tilts and spins it, and it settles back when released.
-- **Card back:** spinning the Card shows an original StupCard back design (`docs/adr/0004`).
-- **Holo shine:** a foil-like sheen that follows the tilt.
+- **The Card:** large and centred on the mat. On hover it tilts toward the pointer. Dragging spins it, and it settles back when released. There is no idle spin.
+- **Card back:** spinning the Card shows an original StupCard back design (`docs/adr/0004`). In v1 the app draws it, every Card shares the same design, and nothing about it is stored. The back doesn't follow the Card's Theme.
+- **Holo shine:** a foil-like sheen that follows the tilt. In v1 it's always on and nothing is stored. It's never drawn in the Editor, and the exported PNG has none.
 - **Make one like this:** for sample Cards only. It starts a new Card copied from the sample and opens it in the Editor, skipping the Kind picker.
 - **Export PNG:** the same Export as in the Editor. It exports the flat front of the Card, never the 3D view.
+
+## Navigation
+
+The Showcase is its own page with its own URL. Close and the browser's Back button both return to the entry point. The Editor comes back with its mode, Selection and Undo history intact.
 
 ## Scope
 
 v1, built last: after the Editor, Gallery and Landing page. Until the Showcase exists, clicking a sample Card on the Landing page does nothing beyond a hover tilt.
 
+## Later versions
+
+- **v2:** an editable Card back, and a per-Card shine toggle (lowest priority). When the toggle arrives, existing Cards migrate to "on". Whether a static shine appears in the exported PNG is decided with the toggle.
+- **v3:** on phones, the Card follows the device's motion sensor.
+
 ## Open decisions
 
-- Whether every Card shares one Card back design, or the back follows the Card's Theme.
-- Whether the holo shine is always on, or a per-Card choice (part of the Theme), and whether a static version of it appears in the exported PNG.
-- How the Card moves: drag only, a slow idle spin, or tilt to follow the pointer. Also whether phones use the device's motion sensor.
-- The page's back and close behaviour for each entry point.
+- The Card back's design itself, drawn from sketches when the Showcase is built.

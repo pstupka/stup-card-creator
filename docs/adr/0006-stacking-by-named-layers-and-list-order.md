@@ -12,7 +12,7 @@ This refines ADR 0003: Elements can still be restacked, through the form panel r
 
 ## Consequences
 
-- A Placement stores its Layer. Stacking within a Layer comes from the Card's Element list order, which is stored as part of the content (ADR 0005). There is no separate stacking field.
+- A Placement stores its Layer. Stacking within a Layer comes from the Card's Element list order, which is stored as part of the content (ADR 0009). There is no separate stacking field.
 - A newly added Element goes at the end of the list, so it lands in front of its Layer.
 - A put-back Element returns to its own Layer and list position, not to the top of the stack.
 - Reset to Preset restores each Preset Element's Layer along with the rest of its Placement.
