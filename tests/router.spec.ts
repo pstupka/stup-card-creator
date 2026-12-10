@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { flushPromises, mount } from "@vue/test-utils";
+import { createPinia } from "pinia";
 import { createMemoryHistory, createRouter } from "vue-router";
 import App from "@/App.vue";
 import { routes } from "@/router";
@@ -36,7 +37,7 @@ describe("router", () => {
     it.each(pages)("renders $path as $selector", async ({ path, selector }) => {
         const router = makeRouter();
         await router.push(path);
-        const wrapper = mount(App, { global: { plugins: [router] } });
+        const wrapper = mount(App, { global: { plugins: [createPinia(), router] } });
         await flushPromises();
         expect(wrapper.find(selector).exists()).toBe(true);
     });
