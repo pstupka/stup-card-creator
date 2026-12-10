@@ -1,6 +1,7 @@
 import { defineConfig, devices } from '@playwright/test'
 
-const port = process.env.CI ? 4173 : 5173
+// A port of its own, so the tests never hit another app's dev server on 5173.
+const port = 4180
 
 export default defineConfig({
   testDir: './e2e',
@@ -14,11 +15,10 @@ export default defineConfig({
   },
   projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
   webServer: {
-    // CI tests the production build; locally the dev server is faster and reused if running.
+    // CI tests the production build; locally the dev server starts faster.
     command: process.env.CI
       ? `yarn build && yarn preview --port ${port} --strictPort`
       : `yarn dev --port ${port} --strictPort`,
     url: `http://localhost:${port}`,
-    reuseExistingServer: !process.env.CI,
   },
 })
