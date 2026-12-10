@@ -2,7 +2,7 @@
 
 Frontend-only web app for designing custom collectible cards: write a Card's content, then arrange its Layout on the card face. No backend; all data stays in the browser.
 
-Stack: `package.json`. Libraries not installed yet are chosen already; `docs/build-plan.md` names each one in the task that adds it.
+Stack: `package.json`. Libraries not installed yet are chosen already; `docs/build-plan.md` names each one in the task that first uses it.
 
 ## Domain language
 
