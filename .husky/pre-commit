@@ -1,0 +1,4 @@
+yarn format:check
+yarn lint
+yarn typecheck
+yarn test
