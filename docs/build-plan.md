@@ -23,7 +23,7 @@ Placeholder art (grey frame, letter icons, system fonts) is fine until milestone
 
 ## 0. Project setup
 
-- [ ] 0.1 Scaffold Vite + Vue 3 + TypeScript (strict mode). `npm run dev` shows an empty page.
+- [x] 0.1 Scaffold Vite + Vue 3 + TypeScript (strict mode). `npm run dev` shows an empty page.
 - [ ] 0.2 Add the lint and format tooling picked in Open questions, with npm scripts.
 - [ ] 0.3 Add Vitest and one passing test. `npm test` runs it.
 - [ ] 0.4 Add Playwright and one smoke test that loads `/`.
