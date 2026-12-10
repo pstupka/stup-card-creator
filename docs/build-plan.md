@@ -34,7 +34,7 @@ Placeholder art (grey frame, letter icons, system fonts) is fine until milestone
 - [x] 0.8 Trim the "Status: planning" line in AGENTS.md. `package.json` is now the source of truth for the stack.
 - [x] 0.9 CI workflow (if chosen in Open questions) that runs lint, Vitest and Playwright.
 - [x] 0.10 Add vue-i18n with `en` and `pl` message files. Every interface string goes through it from the first screen on; no hard-coded copy.
-- [ ] 0.11 Test that fails when a message key exists in one language but not the other.
+- [x] 0.11 Test that fails when a message key exists in one language but not the other.
 
 ## 1. Card data model (no UI)
 
