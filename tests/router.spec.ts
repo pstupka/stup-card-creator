@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { flushPromises, mount } from "@vue/test-utils";
 import { createMemoryHistory, createRouter } from "vue-router";
-import App from "../src/App.vue";
-import { routes } from "../src/router";
+import App from "@/App.vue";
+import { routes } from "@/router";
 
 function makeRouter() {
     return createRouter({ history: createMemoryHistory(), routes });
