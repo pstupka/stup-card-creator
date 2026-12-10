@@ -8,7 +8,7 @@ Placeholder art (grey frame, letter icons, system fonts) is fine until milestone
 
 ## Open questions (ask before the task that needs them)
 
-- CI: decided 2026-12-11. GitHub Actions on every push; a newer push to the same branch cancels the running workflow. Jobs: Prettier, ESLint (the repo config), TypeScript, Vitest, Playwright. Super-linter was considered and dropped.
+- CI: decided 2026-12-11. GitHub Actions on pull requests (opened, reopened, and every push to one); a newer push to the same pull request cancels its running workflow. Jobs: Prettier, ESLint (the repo config), TypeScript, Vitest, Playwright. Super-linter was considered and dropped.
 - Hosting and deploy target. Needed before the release milestone. Once chosen, check two things:
     - The host serves `index.html` for every path, so clean URLs like `/edit/:cardId` load (vue-router uses `createWebHistory`).
     - Stale tabs after a deploy. Every page except Landing is a lazy-loaded chunk with a hashed name. If the host deletes old chunks, a tab opened before the deploy gets a 404 on its next page change and the click does nothing. If so, reload on `vite:preloadError` / `router.onError` so the user lands on the new version.

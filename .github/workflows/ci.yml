@@ -1,11 +1,12 @@
 name: CI
 
+# Runs when a pull request is opened or reopened, and on every push to it.
 on:
-    push:
+    pull_request:
 
-# A new push to the same branch cancels the run still in progress.
+# A new push to the same pull request cancels the run still in progress.
 concurrency:
-    group: ci-${{ github.ref }}
+    group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
     cancel-in-progress: true
 
 permissions:
