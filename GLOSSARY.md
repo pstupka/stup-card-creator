@@ -141,6 +141,10 @@ _Avoid_: template, theme
 
 ## Workspace
 
+**Landing page**:
+The page every visit starts on, showing the sample **Cards** and leading to the **Kind picker** and the **Gallery**.
+_Avoid_: home page, start page, splash screen, welcome page
+
 **Gallery**:
 The collection of all saved **Cards**.
 _Avoid_: library, deck, collection
