@@ -2,7 +2,7 @@
 
 Frontend-only web app for designing custom collectible cards: write a Card's content, then arrange its Layout on the card face. No backend; all data stays in the browser.
 
-Status: planning. No app code yet. Planned stack: Vite + Vue 3 + TypeScript, Pinia, vue-router, vue-i18n (EN and PL), Valibot (stored-data schemas; migrations are plain functions), Dexie (IndexedDB), html-to-image (PNG Export), Vitest + Playwright. Once `package.json` exists it is the source of truth; trim this line.
+Stack: `package.json`. Libraries not installed yet are chosen already; `docs/build-plan.md` names each one in the task that first uses it.
 
 ## Domain language
 
