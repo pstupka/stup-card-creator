@@ -1,6 +1,6 @@
 import * as v from "valibot";
 import { describe, expect, it } from "vitest";
-import { effectContentSchema } from ".";
+import { effectContentSchema } from "./definition";
 
 const isValid = (value: unknown) => v.is(effectContentSchema, value);
 

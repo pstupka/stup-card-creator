@@ -1,6 +1,6 @@
 import * as v from "valibot";
 import { describe, expect, it } from "vitest";
-import { stages, stageStripContentSchema } from ".";
+import { stages, stageStripContentSchema } from "./definition";
 
 const isValid = (value: unknown) => v.is(stageStripContentSchema, value);
 

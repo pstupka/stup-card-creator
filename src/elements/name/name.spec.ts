@@ -1,6 +1,6 @@
 import * as v from "valibot";
 import { describe, expect, it } from "vitest";
-import { nameContentSchema } from ".";
+import { nameContentSchema } from "./definition";
 
 const isValid = (value: unknown) => v.is(nameContentSchema, value);
 
