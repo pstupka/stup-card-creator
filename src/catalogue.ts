@@ -1,10 +1,18 @@
+import type { Catalogue } from "@/card/catalogue";
 import { monsterFamily } from "@/families/monster";
 import type { InterfaceLanguage } from "@/i18n";
 
-// The only file that imports a Family (ADR 0010). Build plan 1.6 adds the catalogue type.
-export const families = [monsterFamily] as const;
+// The only file that imports a Family (ADR 0010).
+const families = [monsterFamily] as const;
 
 type CatalogueFamily = (typeof families)[number];
+type FamilyId = CatalogueFamily["id"];
+
+// The app's catalogue: Element kinds from `elements/` (none yet), then each Family's own.
+export const catalogue: Catalogue<FamilyId> = {
+    families,
+    elements: families.flatMap((family) => family.elements),
+};
 
 // A Family missing a language's message file fails to compile here.
 type FamilyMessages<Language extends InterfaceLanguage> = {
