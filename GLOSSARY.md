@@ -128,8 +128,12 @@ _Avoid_: preset, template, palette
 ## Card face
 
 **Element**:
-One independently positionable piece of a **Card**'s face together with its content, such as its name, HP, **Artwork**, an **Attack**, a banner, or a **Picture**. Each kind of **Element** is designed for some **Card Families** or for all of them, and fits any **Card** in those.
+One independently positionable piece of a **Card**'s face together with its content, such as its name, HP, **Artwork**, an **Attack**, a banner, or a **Picture**. Each **Element kind** is designed for some **Card Families** or for all of them, and fits any **Card** in those.
 _Avoid_: field, widget, component, block, custom element, extra, sticker
+
+**Element kind**:
+What sort of **Element** one is, such as **Attack**, banner, or **Picture**. Each **Element kind** fits some **Card Families** or all of them, and a **Card** may hold several **Elements** of one **Element kind**. Not to be confused with **Card Kind**.
+_Avoid_: element type, Element Kind (capitalised), kind (alone), template
 
 **Placement**:
 Where an **Element** sits on the card face: position, size, rotation, **Layer**, and whether it is on the face or in the **Set-aside tray**.

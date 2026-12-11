@@ -45,7 +45,7 @@ Plain TypeScript and Valibot, fully unit-tested. Read ADRs 0002, 0003, 0006, 000
 - [x] 1.3 Energy Types: the 11 stable ids, with display names in the Monster Family's own EN and PL message files, merged in through the catalogue and covered by the key-parity test.
 - [x] 1.4 Layer: the four Layers in back-to-front order.
 - [x] 1.5 Placement type and Valibot schema: position, size, rotation in card-relative units (ADR 0002), Layer, and on the face or in the Set-aside tray.
-- [ ] 1.6 Element definition type with the required `families` field, its content schema, default Layer and default size. The catalogue type and an empty catalogue (ADR 0010).
+- [x] 1.6 Element definition type with the required `families` field, its content schema, default Layer and default size. The catalogue type and an empty catalogue (ADR 0010).
 - [ ] 1.7 Element content schemas: name, HP, Stage strip, flavor text, Effect, Trainer Subtype label.
 - [ ] 1.8 Element content schemas: Attack (name, Energy Cost as a list, damage, effect text) and Ability.
 - [ ] 1.9 Element content schemas: Weakness/Resistance/Retreat row, Energy Type icon, Energy cost row.
@@ -57,7 +57,7 @@ Plain TypeScript and Valibot, fully unit-tested. Read ADRs 0002, 0003, 0006, 000
 - [ ] 1.15 Font registry with stable ids (placeholder faces until 4.3).
 - [ ] 1.16 Ready-made Theme type, Theme overrides type, and a placeholder default Theme with a versioned id.
 - [ ] 1.17 Theme resolution: Ready-made Theme plus overrides, falling back to the default for an unknown id. Tests.
-- [ ] 1.18 Card schema v1: id, Card Kind, Family settings (Monster: Trainer Subtype, Basic or Special, Energy Type), Card language (`en` or `pl`), Theme reference, Element list (content and Placement), timestamps, schema version.
+- [ ] 1.18 Card schema v1: id, Card Kind (field `cardKind`, so `kind` alone never means it), Family settings (Monster: Trainer Subtype, Basic or Special, Energy Type), Card language (`en` or `pl`), Theme reference, Element list (content and Placement), timestamps, schema version.
 - [ ] 1.19 Migration runner: a chain of plain version-to-version functions, then Valibot validation. Tests with a fake older version.
 - [ ] 1.20 Drawing order: by Layer, then list order (ADR 0006). Tests.
 - [ ] 1.21 Preset type, and one placeholder default Preset each for Monster, Trainer and Energy Cards.

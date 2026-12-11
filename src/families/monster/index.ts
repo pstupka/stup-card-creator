@@ -14,4 +14,6 @@ export const monsterFamily = {
     id: "monster",
     cardKinds: monsterCardKinds,
     messages: { en, pl },
+    // Monster-only Element definitions join from build plan 1.7 on.
+    elements: [],
 } as const satisfies Family;
