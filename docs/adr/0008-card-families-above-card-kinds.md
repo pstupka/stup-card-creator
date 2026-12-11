@@ -11,6 +11,6 @@ Cards are grouped into Card Families. Each Family has its own Card Kinds, sample
 ## Consequences
 
 - v1 stores no Family. The Sports Family ships with a migration that adds the Family to every Card, set to Monster.
-- v1 code keeps everything Monster-specific (Energy Types, Weakness, Resistance, Retreat Cost, Stage, Trainer Subtype) behind one module boundary, so a second Family plugs in beside it. The `codebase-design` pass during the build sets that boundary.
+- v1 code keeps everything Monster-specific (Energy Types, Weakness, Resistance, Retreat Cost, Stage, Trainer Subtype) behind one module boundary, so a second Family plugs in beside it. ADR 0010 sets that boundary.
 - ADR 0004 covers every Family: no official card designs, and for sports no real league, team or brand logos and no recognisable official sports-card frames. What users put in their own Artwork and Pictures is their business.
 - Ready-made Themes are one shared pool (ADR 0007). Each Family lists its own suggestions first.
