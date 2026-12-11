@@ -13,6 +13,15 @@ describe("catalogue", () => {
                 expect(appMessages.families[family.id]).toEqual(family.messages[language]);
             },
         );
+
+        // Kinds that fit every Family belong in `elements/`, not in one Family's list.
+        it("lists only Element kinds that name it in their Families", () => {
+            const misplaced = family.elements.filter(
+                (definition) =>
+                    definition.families === "all" || !definition.families.includes(family.id),
+            );
+            expect(misplaced.map((definition) => definition.kind)).toEqual([]);
+        });
     });
 
     // Stored Elements name their definition by kind, so two definitions can't share one.

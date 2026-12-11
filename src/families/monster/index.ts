@@ -1,4 +1,6 @@
 import type { Family } from "@/card/family";
+import { monsterElements } from "./elements";
+import { monsterFamilyId } from "./id";
 import en from "./messages/en";
 import pl from "./messages/pl";
 
@@ -11,9 +13,8 @@ export const monsterCardKinds = ["monster", "trainer", "energy"] as const;
 export type MonsterCardKind = (typeof monsterCardKinds)[number];
 
 export const monsterFamily = {
-    id: "monster",
+    id: monsterFamilyId,
     cardKinds: monsterCardKinds,
     messages: { en, pl },
-    // Monster-only Element definitions join from build plan 1.7 on.
-    elements: [],
+    elements: monsterElements,
 } as const satisfies Family;
