@@ -34,6 +34,7 @@ Unlike fixed-template card generators, every Element on the card face can be mov
 - Card Kinds: Monster Card, Trainer Card (Item, Supporter, Stadium, Tool), Energy Card (Basic, Special). Terms are defined in `GLOSSARY.md`.
 - Every piece of the card face is an Element with its own content: name, HP, Stage, Attacks, Abilities, Weakness, Resistance, Retreat Cost, Effect, flavor text, Artwork, plus decorations, badges, marks, icons and Pictures. Any Element that fits the Card's Family can be added to or removed from it; the Card Kind's Preset only supplies the starting set (`docs/adr/0009`; catalogue in `docs/design/editor.md`).
 - Free-form Layout editing: drag, resize, rotate, restack, remove each Element, including each Attack and Ability on its own. Presets per Card Kind.
+- A Card holds up to 50 Elements, counting the Set-aside tray (`docs/design/editor.md`).
 - Theme per Card: frame color, background, typography.
 - Gallery: create, duplicate, delete Cards.
 - Showcase: view any Card, or a landing sample, in 3D (tilt, spin, Card back, holo shine), with Export PNG and, for samples, "Make one like this". Built last in v1 (`docs/design/showcase.md`).
@@ -54,6 +55,7 @@ Decided 2026-12-10.
   - Mixed Energy Costs (several Energy Types in one cost). v1 already stores costs as lists.
   - A per-Card holo shine toggle, at lowest priority.
 - **v3:** in the Showcase on phones, the Card follows the device's motion sensor.
+- **Parked (2026-12-11):** saving a Card's Layout as the user's own Preset. It needs its own glossary entry and an ADR, since ADR 0009 keeps every Element in one class and Presets in the catalogue. Each Element's home Placement (Reset this Element) is the natural hook.
 - **v4:** a Sports Card Family (`docs/adr/0008`).
   - Card Kinds: Player Card (a person with stats) and Team Card (a team photo with a roster or record). Checklist and highlight cards are parked; a highlight card is a Player Card with a different Preset.
   - One generic Family for every sport. The sport is content: the user types the team, position and stat labels. Presets ship sample stats for one or two sports.
