@@ -16,6 +16,10 @@ _Avoid_: card type, genre, game, theme
 The category a **Card** belongs to within its **Card Family**: in the Monster Family, **Monster Card**, **Trainer Card**, or **Energy Card**. It decides the **Card**'s sample content and which **Presets** it is offered, but not which **Elements** it may have.
 _Avoid_: card type, category, supertype
 
+**Family settings**:
+The **Card**-level choices that a **Card Family** defines for its **Cards**, such as the **Energy Type** of a **Monster Card** or the **Trainer Subtype** of a **Trainer Card**. Each **Card** has the **Family settings** of its own **Card Family** only.
+_Avoid_: card options, card properties, subtype (alone), metadata
+
 **Monster Card**:
 A **Card** representing a creature, typically with HP, a **Stage**, **Attacks**, **Abilities**, **Weakness**, **Resistance**, and **Retreat Cost**.
 _Avoid_: Pokémon card, creature card, character
