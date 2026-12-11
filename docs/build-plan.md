@@ -44,7 +44,7 @@ Plain TypeScript and Valibot, fully unit-tested. Read ADRs 0002, 0003, 0006, 000
 - [x] 1.2 The Family interface (ADR 0010) and the Monster Family module with its Card Kind ids, the only v1 Family. Nothing stored.
 - [x] 1.3 Energy Types: the 11 stable ids, with display names in the Monster Family's own EN and PL message files, merged in through the catalogue and covered by the key-parity test.
 - [x] 1.4 Layer: the four Layers in back-to-front order.
-- [ ] 1.5 Placement type and Valibot schema: position, size, rotation in card-relative units (ADR 0002), Layer, and on the face or in the Set-aside tray.
+- [x] 1.5 Placement type and Valibot schema: position, size, rotation in card-relative units (ADR 0002), Layer, and on the face or in the Set-aside tray.
 - [ ] 1.6 Element definition type with the required `families` field, its content schema, default Layer and default size. The catalogue type and an empty catalogue (ADR 0010).
 - [ ] 1.7 Element content schemas: name, HP, Stage strip, flavor text, Effect, Trainer Subtype label.
 - [ ] 1.8 Element content schemas: Attack (name, Energy Cost as a list, damage, effect text) and Ability.
