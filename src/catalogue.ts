@@ -1,4 +1,5 @@
 import type { Catalogue } from "@/card/catalogue";
+import { sharedElements } from "@/elements";
 import { monsterFamily } from "@/families/monster";
 import type { InterfaceLanguage } from "@/i18n";
 
@@ -8,10 +9,10 @@ const families = [monsterFamily] as const;
 type CatalogueFamily = (typeof families)[number];
 type FamilyId = CatalogueFamily["id"];
 
-// The app's catalogue: Element kinds from `elements/` (none yet), then each Family's own.
+// The app's catalogue: the shared Element kinds, then each Family's own.
 export const catalogue: Catalogue<FamilyId> = {
     families,
-    elements: families.flatMap((family) => family.elements),
+    elements: [...sharedElements, ...families.flatMap((family) => family.elements)],
 };
 
 // A Family missing a language's message file fails to compile here.

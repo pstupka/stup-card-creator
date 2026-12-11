@@ -56,7 +56,7 @@ From the Landing page ([landing.md](landing.md)), "Make a StupCard" leads to the
 
 - **Top bar:**
   - ← Gallery.
-  - The Card's name.
+  - The Card title, kept apart from the name Element on the face (decided 2026-12-11).
   - A Content | Layout switch.
   - Undo/Redo.
   - Add, which opens the Element catalogue in either mode. It's the same catalogue as the form's "Add Element".
@@ -66,7 +66,7 @@ From the Landing page ([landing.md](landing.md)), "Make a StupCard" leads to the
   - Export PNG, the primary action.
   - Button look is set in [direction.md](direction.md) (icon over label).
 - **Form panel:** graphite, on the left, about 400px wide.
-  - A Card section is pinned at the top, above the Element sections. It holds Card-level choices such as the Trainer Subtype (Item, Supporter, Stadium, Tool) or Basic vs Special Energy, as a segmented control that can be changed at any time. The Kind picker never asks for a subtype.
+  - A Card section is pinned at the top, above the Element sections. It holds Card-level choices such as the Trainer Subtype (Item, Supporter, Stadium, Tool) or Basic vs Special Energy, as a segmented control that can be changed at any time. The Kind picker never asks for a subtype. The Card section also holds the Card title. Left empty, the title follows the Card's first name Element, in list order (or "Untitled StupCard" if there is none), and the field shows that as its placeholder. A typed title stays as written, and clearing it goes back to following the name (decided 2026-12-11).
   - The Card section also holds the Energy Type of a Monster Card or a Basic Energy. Picking one fills in its Energy Type defaults: a Basic Energy gets its name ("Fire Energy"), the large Energy Type icon Element and a frame colour, and a Monster Card gets a frame colour. The frame colour is stored as a Theme override (`docs/adr/0007`). Switching to another type later replaces only the values still at the previous type's default, so a renamed "Spicy Juice" stays "Spicy Juice". The switch can be undone. Energy Types are the fixed 11 in `GLOSSARY.md`; users can't add their own.
   - One section per Element on the Card (`docs/adr/0009`). The panel keeps its own list order: it starts in the Preset's top-to-bottom order, newly added Elements go at the end, and sections can be dragged to reorder. Moving Elements on the Card never re-sorts the panel. Within a Layer, the panel order is also the drawing order (see below).
   - Each section holds only that Element's own fields. There are no disabled or irrelevant inputs. An Element with nothing to type (a divider line, say) still gets a short section for its options.
@@ -88,7 +88,7 @@ From the Landing page ([landing.md](landing.md)), "Make a StupCard" leads to the
   - A drag isn't bounded: an Element can leave the Card entirely. Its section's Remove, or Reset to Preset, brings it back (decided 2026-12-11).
   - Arrow keys nudge the Selection. Esc clears it.
 - **Element catalogue** (`docs/adr/0009`): every Element is optional. Each kind of Element declares the Card Families it fits, and any Element that fits the Card's Family can be added to it, whatever its Card Kind. v1 has only the Monster Family, so the catalogue looks the same on every Card, but each definition still carries the label below. A Preset is only the starting set. The v1 catalogue, all original art (`docs/adr/0004`), with Monster-only Elements marked *(M)* and the rest fitting all Families:
-  - **Card parts:** name; HP *(M)*; Stage strip *(M)*; Artwork; Attack *(M)*; Ability *(M)*; Weakness/Resistance/Retreat row *(M)*; Energy Type icon *(M)*; Energy cost row *(M)*; flavor text; Effect *(M)*; Trainer Subtype label *(M)*. Each can be added more than once where that makes sense (Attacks, flavor text).
+  - **Card parts:** name; HP *(M)*; Stage strip *(M)*; Artwork; Attack *(M)*; Ability *(M)*; Weakness/Resistance/Retreat row *(M)*; Energy Type icon *(M)*; Energy cost row *(M)*; flavor text; Effect *(M)*; Trainer Subtype label *(M)*. Each can be added more than once where that makes sense (Attacks, flavor text). The Trainer Subtype label shows the Card's Trainer Subtype and stores nothing of its own; on a Card with no Trainer Subtype it shows nothing (decided 2026-12-11).
   - **Basics:** free text, a built-in icon (from the original icon set), and a Picture (a user image separate from the Artwork).
   - **Badge:** corner sash ("LIMITED", "PROMO").
   - **Decorations:** text banner or ribbon, speech bubble, thought bubble; divider lines, corner flourishes, inner frame; scatter packs (sparkles, hearts, paw prints, confetti).
