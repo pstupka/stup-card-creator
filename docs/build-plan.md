@@ -65,7 +65,7 @@ Plain TypeScript and Valibot, fully unit-tested. Read ADRs 0002, 0003, 0006, 000
 - [ ] 1.23 Create a Card from a Card Kind's sample and default Preset, in the Card language. Tests.
 - [ ] 1.24 Duplicate a Card: new id, name copy ("Sir Snoozles (2)"). Tests.
 - [ ] 1.25 Energy Type defaults: apply on pick, in the Card language; on switch, replace only values still at the old default. Tests, including the "Spicy Juice" case.
-- [ ] 1.26 Add an Element: the Preset's spot for that kind, or centred at default size, at the end of the list. Tests.
+- [ ] 1.26 Add an Element: the Preset's spot for that kind, or centred at default size, at the end of the list. Refused when the Card already has 50 Elements, counting the tray; Reset to Preset is exempt (ADR 0011). Tests.
 - [ ] 1.27 Set-aside tray: remove, put back (same Layer and list position), delete for good. Tests.
 - [ ] 1.28 Reset to Preset: Preset Elements back to their Placements, others to the tray, deleted Preset Elements back with sample content. Tests.
 - [ ] 1.29 Reset one Element to its Preset Placement, or to where it landed when added. Tests.
@@ -141,7 +141,7 @@ Content mode:
 - [ ] 5.14 Section forms: Picture, badge, decorations, marks, fun extras.
 - [ ] 5.15 Drag sections to reorder (restacks within a Layer).
 - [ ] 5.16 Clicking an Element on the Card scrolls to its section and focuses the first field.
-- [ ] 5.17 Element catalogue popover (Add), offering only Elements that fit the Card's Family.
+- [ ] 5.17 Element catalogue popover (Add), offering only Elements that fit the Card's Family. Disabled at 50 Elements, with the note from the Editor brief.
 - [ ] 5.18 "Set aside (n)" group in the form, with Put back and Delete.
 - [ ] 5.19 Theme popover: Ready-made Themes, then frame colour, background and font pickers.
 - [ ] 5.20 Reset to Preset in the top bar, undoable.
