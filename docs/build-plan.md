@@ -49,7 +49,7 @@ Plain TypeScript and Valibot, fully unit-tested. Read ADRs 0002, 0003, 0006, 000
 - [x] 1.7 Element content schemas: name, HP, Stage strip, flavor text, Effect, Trainer Subtype label.
 - [x] 1.8 Element content schemas: Attack (name, Energy Cost as a list, damage, effect text) and Ability.
 - [x] 1.9 Element content schemas: Weakness/Resistance/Retreat row, Energy Type icon, Energy cost row.
-- [ ] 1.10 Element content schemas: Artwork and Picture (references to stored image Blobs).
+- [x] 1.10 Element content schemas: Artwork and Picture (references to stored image Blobs).
 - [ ] 1.11 Element content schemas: free text, built-in icon, corner sash badge.
 - [ ] 1.12 Element content schemas: decorations (banner, speech and thought bubbles, divider, corner flourishes, inner frame, scatter packs).
 - [ ] 1.13 Element content schemas: marks (rarity mark, signature, date stamp, serial number stamp) and fun extras (star rating, Dex-style line).
