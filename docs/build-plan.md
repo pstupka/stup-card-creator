@@ -51,7 +51,7 @@ Plain TypeScript and Valibot, fully unit-tested. Read ADRs 0002, 0003, 0006, 000
 - [x] 1.9 Element content schemas: Weakness/Resistance/Retreat row, Energy Type icon, Energy cost row.
 - [x] 1.10 Element content schemas: Artwork and Picture (references to stored image Blobs).
 - [x] 1.11 Element content schemas: free text, built-in icon, corner sash badge.
-- [ ] 1.12 Element content schemas: decorations (banner, speech and thought bubbles, divider, corner flourishes, inner frame, scatter packs).
+- [x] 1.12 Element content schemas: decorations (banner, speech and thought bubbles, divider, corner flourishes, inner frame, scatter packs).
 - [ ] 1.13 Element content schemas: marks (rarity mark, signature, date stamp, serial number stamp) and fun extras (star rating, Dex-style line).
 - [ ] 1.14 Register every Element in the catalogue with its Families, as listed in the Editor brief. Test: every definition declares Families.
 - [ ] 1.15 Font registry with stable ids (placeholder faces until 4.3).
@@ -96,7 +96,7 @@ One Card component used by the Editor, Gallery, Landing, Showcase and Export.
 - [ ] 3.5 Render the Weakness/Resistance/Retreat row and the Energy Type icon (placeholder icons).
 - [ ] 3.6 Render Artwork and Picture from Blobs, and the empty Artwork drop target.
 - [ ] 3.7 Render the corner sash, the built-in icon and the marks.
-- [ ] 3.8 Render decorations and scatter packs.
+- [ ] 3.8 Render decorations and scatter packs. Each scatter pack draws one fixed pattern, so a Card looks the same on every render (decided 2026-12-14).
 - [ ] 3.9 Render the star rating and the Dex-style line.
 - [ ] 3.10 Apply the resolved Theme: frame colour, background, font.
 - [ ] 3.11 Overflow mark on text that doesn't fit, never silent clipping.
