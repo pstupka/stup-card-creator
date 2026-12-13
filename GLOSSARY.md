@@ -8,6 +8,10 @@ A browser tool for designing custom collectible cards, monster cards first and o
 One custom collectible card of a single **Card Kind**, made of its content, its **Artwork**, its **Theme**, and its **Layout**. Users see it named **StupCard**; the domain term is **Card**.
 _Avoid_: Pokémon, item
 
+**Card title**:
+The name a **Card** goes by in the **Gallery** and the **Editor**: one the user gave it, or else the text of the first name **Element** on its face.
+_Avoid_: card name, label, filename
+
 **Card Family**:
 A group of **Card Kinds** that share one card game's vocabulary and **Elements**, such as the Monster Family (**Monster Card**, **Trainer Card**, **Energy Card**). A **Card** belongs to one **Card Family** for good.
 _Avoid_: card type, genre, game, theme

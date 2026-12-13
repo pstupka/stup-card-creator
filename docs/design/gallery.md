@@ -34,4 +34,4 @@ This is a working screen: the user is there to get a task done. Returning users 
 None. Settled 2026-12-10:
 
 - **Import conflicts:** when a Backup holds a Card that already exists, both are kept. The imported one is added as a copy ("Sir Snoozles (2)"), and nothing is ever overwritten.
-- **Names:** the Card face only, with no label under each Card. The name is used in the hover and focus actions and as the accessible label.
+- **Names:** the Card face only, with no label under each Card. The Card title is used in the hover and focus actions and as the accessible label.

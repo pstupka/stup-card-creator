@@ -46,7 +46,7 @@ Plain TypeScript and Valibot, fully unit-tested. Read ADRs 0002, 0003, 0006, 000
 - [x] 1.4 Layer: the four Layers in back-to-front order.
 - [x] 1.5 Placement type and Valibot schema: position, size, rotation in card-relative units (ADR 0002), Layer, and on the face or in the Set-aside tray.
 - [x] 1.6 Element definition type with the required `families` field, its content schema, default Layer and default size. The catalogue type and an empty catalogue (ADR 0010).
-- [ ] 1.7 Element content schemas: name, HP, Stage strip, flavor text, Effect, Trainer Subtype label.
+- [x] 1.7 Element content schemas: name, HP, Stage strip, flavor text, Effect, Trainer Subtype label.
 - [ ] 1.8 Element content schemas: Attack (name, Energy Cost as a list, damage, effect text) and Ability.
 - [ ] 1.9 Element content schemas: Weakness/Resistance/Retreat row, Energy Type icon, Energy cost row.
 - [ ] 1.10 Element content schemas: Artwork and Picture (references to stored image Blobs).
@@ -57,13 +57,13 @@ Plain TypeScript and Valibot, fully unit-tested. Read ADRs 0002, 0003, 0006, 000
 - [ ] 1.15 Font registry with stable ids (placeholder faces until 4.3).
 - [ ] 1.16 Ready-made Theme type, Theme overrides type, and a placeholder default Theme with a versioned id.
 - [ ] 1.17 Theme resolution: Ready-made Theme plus overrides, falling back to the default for an unknown id. Tests.
-- [ ] 1.18 Card schema v1: id, Card Kind (field `cardKind`, so `kind` alone never means it), Family settings (Monster: Trainer Subtype, Basic or Special, Energy Type), Card language (`en` or `pl`), Theme reference, Element list (content and Placement), timestamps, schema version.
+- [ ] 1.18 Card schema v1: id, Card Kind (field `cardKind`, so `kind` alone never means it), Card title (`null` follows the first name Element), Family settings (Monster: Trainer Subtype, Basic or Special, Energy Type), Card language (`en` or `pl`), Theme reference, Element list (content and Placement), timestamps, schema version.
 - [ ] 1.19 Migration runner: a chain of plain version-to-version functions, then Valibot validation. Tests with a fake older version.
 - [ ] 1.20 Drawing order: by Layer, then list order (ADR 0006). Tests.
 - [ ] 1.21 Preset type, and one placeholder default Preset each for Monster, Trainer and Energy Cards.
 - [ ] 1.22 The five sample Cards as data in EN and PL (Editor brief, including Weakness, Resistance and Retreat). Test: each passes the Card schema in both languages.
 - [ ] 1.23 Create a Card from a Card Kind's sample and default Preset, in the Card language. Tests.
-- [ ] 1.24 Duplicate a Card: new id, name copy ("Sir Snoozles (2)"). Tests.
+- [ ] 1.24 Duplicate a Card: new id, and a typed Card title for the copy ("Sir Snoozles (2)"). Tests.
 - [ ] 1.25 Energy Type defaults: apply on pick, in the Card language; on switch, replace only values still at the old default. Tests, including the "Spicy Juice" case.
 - [ ] 1.26 Add an Element: the Preset's spot for that kind, or centred at default size, at the end of the list. Refused when the Card already has 50 Elements, counting the tray; Reset to Preset is exempt (ADR 0011). Tests.
 - [ ] 1.27 Set-aside tray: remove, put back (same Layer and list position), delete for good. Tests.

@@ -14,6 +14,11 @@ const pl: MonsterMessageSchema = {
         dragon: "Smok",
         colorless: "Bezbarwny",
     },
+    stages: {
+        basic: "Podstawowy",
+        "stage-1": "Etap 1",
+        "stage-2": "Etap 2",
+    },
 };
 
 export default pl;
