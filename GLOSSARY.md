@@ -84,6 +84,18 @@ _Avoid_: crop, pan, focal point
 The reference an **Artwork** or **Picture** stores to its image file, which is kept apart from the **Card**.
 _Avoid_: blob id, image url, file name
 
+**Free text**:
+An **Element** holding text the user places anywhere on a **Card**, with no set role like the name or flavor text.
+_Avoid_: text box, label, custom text
+
+**Built-in icon**:
+An **Element** showing one icon from the app's own original icon set, chosen by the user.
+_Avoid_: sticker, emoji, symbol, clip art
+
+**Corner sash**:
+A badge **Element**: a diagonal band across one corner, printed with a short word such as "LIMITED" or "PROMO".
+_Avoid_: ribbon, banner, stamp, label
+
 **Attack**:
 A named move on a **Monster Card** with an **Energy Cost**, optional damage, and optional effect text.
 _Avoid_: move, skill
