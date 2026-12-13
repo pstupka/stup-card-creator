@@ -48,7 +48,7 @@ Plain TypeScript and Valibot, fully unit-tested. Read ADRs 0002, 0003, 0006, 000
 - [x] 1.6 Element definition type with the required `families` field, its content schema, default Layer and default size. The catalogue type and an empty catalogue (ADR 0010).
 - [x] 1.7 Element content schemas: name, HP, Stage strip, flavor text, Effect, Trainer Subtype label.
 - [x] 1.8 Element content schemas: Attack (name, Energy Cost as a list, damage, effect text) and Ability.
-- [ ] 1.9 Element content schemas: Weakness/Resistance/Retreat row, Energy Type icon, Energy cost row.
+- [x] 1.9 Element content schemas: Weakness/Resistance/Retreat row, Energy Type icon, Energy cost row.
 - [ ] 1.10 Element content schemas: Artwork and Picture (references to stored image Blobs).
 - [ ] 1.11 Element content schemas: free text, built-in icon, corner sash badge.
 - [ ] 1.12 Element content schemas: decorations (banner, speech and thought bubbles, divider, corner flourishes, inner frame, scatter packs).
