@@ -76,6 +76,14 @@ _Avoid_: image, picture, photo
 A user-supplied image placed on a **Card** as its own **Element**, separate from its **Artwork**.
 _Avoid_: sticker, image, photo, upload
 
+**Framing**:
+Which part of an **Artwork**'s image shows in its box, which it always fills: the point it centres on and how far it is zoomed in.
+_Avoid_: crop, pan, focal point
+
+**Image id**:
+The reference an **Artwork** or **Picture** stores to its image file, which is kept apart from the **Card**.
+_Avoid_: blob id, image url, file name
+
 **Attack**:
 A named move on a **Monster Card** with an **Energy Cost**, optional damage, and optional effect text.
 _Avoid_: move, skill
