@@ -100,11 +100,19 @@ _Avoid_: energy preset, type preset, Energy Type set
 The **Energy Types** required to use an **Attack**. In v1 an **Energy Cost** repeats a single **Energy Type**.
 _Avoid_: cost (alone), price
 
+**Energy cost row**:
+An **Element** that shows a row of **Energy Type** icons on its own, apart from any **Attack**.
+_Avoid_: cost bar, energy row, energy strip
+
 **Weakness**:
-The **Energy Type** that deals extra damage to a **Monster Card**.
+The one **Energy Type** that deals extra damage to a **Monster Card**, with an optional **Modifier**. A **Monster Card** has at most one.
 
 **Resistance**:
-The **Energy Type** that deals reduced damage to a **Monster Card**.
+The one **Energy Type** that deals reduced damage to a **Monster Card**, with an optional **Modifier**. A **Monster Card** has at most one.
+
+**Modifier**:
+The printed change to damage shown beside a **Weakness** or **Resistance**, such as ×2 or −30.
+_Avoid_: multiplier, bonus, penalty, damage change
 
 **Retreat Cost**:
 The number of energy a **Monster Card** must discard to leave play.
