@@ -37,6 +37,7 @@ Weakness, Resistance and Retreat Cost (decided 2026-12-10):
 - Sir Snoozles: weak to Water, no Resistance, Retreat 2.
 - Captain Puddle: weak to Lightning, no Resistance, Retreat 1.
 - Fernando: weak to Fire, resists Water (−30), Retreat 2.
+- Every Weakness prints the Modifier ×2 (decided 2026-12-13).
 
 ## Flow
 

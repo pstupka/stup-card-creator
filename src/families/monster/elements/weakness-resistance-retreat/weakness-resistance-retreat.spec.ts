@@ -39,6 +39,12 @@ describe("Weakness/Resistance/Retreat row content", () => {
         expect(isValid({ ...fernando, weakness: "fire" })).toBe(false);
     });
 
+    // A Monster Card has at most one Weakness and one Resistance.
+    it("rejects a list of Weaknesses or Resistances", () => {
+        expect(isValid({ ...fernando, weakness: [fernando.weakness] })).toBe(false);
+        expect(isValid({ ...fernando, resistance: [fernando.resistance] })).toBe(false);
+    });
+
     it("rejects a modifier stored as a number", () => {
         expect(isValid({ ...fernando, resistance: { energyType: "water", modifier: -30 } })).toBe(
             false,
