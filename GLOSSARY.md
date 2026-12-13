@@ -96,6 +96,34 @@ _Avoid_: sticker, emoji, symbol, clip art
 A badge **Element**: a diagonal band across one corner, printed with a short word such as "LIMITED" or "PROMO".
 _Avoid_: ribbon, banner, stamp, label
 
+**Banner**:
+A decorative band **Element** printed with a line of text, such as "Champion of Naps".
+_Avoid_: ribbon, scroll, title bar
+
+**Speech bubble**:
+A comic-style bubble **Element** holding words, as if someone on the **Card** were speaking.
+_Avoid_: callout, balloon, quote
+
+**Thought bubble**:
+A comic-style cloud **Element** with a trail of small circles, holding words, as if someone on the **Card** were thinking.
+_Avoid_: cloud, balloon
+
+**Divider**:
+A decorative line **Element** that separates parts of a **Card**'s face.
+_Avoid_: rule, separator, line (alone)
+
+**Corner flourishes**:
+A decorative **Element** with ornamental curls in all four corners of its box.
+_Avoid_: corner ornament, corners (alone)
+
+**Inner frame**:
+A decorative border **Element** drawn inside a **Card**'s own frame.
+_Avoid_: border, frame (alone), outline
+
+**Scatter pack**:
+A decorative **Element** of small motifs strewn across its box, from a fixed set of packs: sparkles, hearts, paw prints, confetti.
+_Avoid_: sticker pack, pattern, particles
+
 **Attack**:
 A named move on a **Monster Card** with an **Energy Cost**, optional damage, and optional effect text.
 _Avoid_: move, skill

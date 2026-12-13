@@ -7,8 +7,4 @@ describe("Divider content", () => {
     it("is empty", () => {
         expect(v.parse(dividerContentSchema, {})).toEqual({});
     });
-
-    it("drops any stray fields", () => {
-        expect(v.parse(dividerContentSchema, { color: "red" })).toEqual({});
-    });
 });

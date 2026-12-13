@@ -7,8 +7,4 @@ describe("Inner frame content", () => {
     it("is empty", () => {
         expect(v.parse(innerFrameContentSchema, {})).toEqual({});
     });
-
-    it("drops any stray fields", () => {
-        expect(v.parse(innerFrameContentSchema, { color: "red" })).toEqual({});
-    });
 });

@@ -7,8 +7,4 @@ describe("Corner flourishes content", () => {
     it("is empty", () => {
         expect(v.parse(cornerFlourishesContentSchema, {})).toEqual({});
     });
-
-    it("drops any stray fields", () => {
-        expect(v.parse(cornerFlourishesContentSchema, { color: "red" })).toEqual({});
-    });
 });

@@ -96,7 +96,7 @@ One Card component used by the Editor, Gallery, Landing, Showcase and Export.
 - [ ] 3.5 Render the Weakness/Resistance/Retreat row and the Energy Type icon (placeholder icons).
 - [ ] 3.6 Render Artwork and Picture from Blobs, and the empty Artwork drop target.
 - [ ] 3.7 Render the corner sash, the built-in icon and the marks.
-- [ ] 3.8 Render decorations and scatter packs.
+- [ ] 3.8 Render decorations and scatter packs. Each scatter pack draws one fixed pattern, so a Card looks the same on every render (decided 2026-12-14).
 - [ ] 3.9 Render the star rating and the Dex-style line.
 - [ ] 3.10 Apply the resolved Theme: frame colour, background, font.
 - [ ] 3.11 Overflow mark on text that doesn't fit, never silent clipping.
