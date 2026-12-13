@@ -124,4 +124,5 @@ From the Landing page ([landing.md](landing.md)), "Make a StupCard" leads to the
 ## Open decisions (builder must not invent)
 
 - The icon family: Energy Type icons, rarity-mark symbols and the built-in icon set, drawn as one original family (`docs/adr/0004`). Its style is chosen from rendered sketches via `impeccable` during the Editor build. The prototype doesn't need it.
+- The built-in icon set starts as eight provisional ids: heart, paw, sparkle, moon, sun, cloud, flower, music-note (decided 2026-12-14). 4.6 draws them and may settle the final list; once Cards are saved, ids can be added but never renamed or dropped without a migration.
 - The Ready-made Themes, the 4 Card font faces and the interface typeface, all also chosen from sketches during the Editor build.
