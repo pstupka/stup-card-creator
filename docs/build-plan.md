@@ -52,7 +52,7 @@ Plain TypeScript and Valibot, fully unit-tested. Read ADRs 0002, 0003, 0006, 000
 - [x] 1.10 Element content schemas: Artwork and Picture (references to stored image Blobs).
 - [x] 1.11 Element content schemas: free text, built-in icon, corner sash badge.
 - [x] 1.12 Element content schemas: decorations (banner, speech and thought bubbles, divider, corner flourishes, inner frame, scatter packs).
-- [ ] 1.13 Element content schemas: marks (rarity mark, signature, date stamp, serial number stamp) and fun extras (star rating, Dex-style line).
+- [x] 1.13 Element content schemas: marks (rarity mark, signature, date stamp, serial number stamp) and fun extras (star rating, Dex-style line).
 - [ ] 1.14 Register every Element in the catalogue with its Families, as listed in the Editor brief. Test: every definition declares Families.
 - [ ] 1.15 Font registry with stable ids (placeholder faces until 4.3).
 - [ ] 1.16 Ready-made Theme type, Theme overrides type, and a placeholder default Theme with a versioned id.
@@ -112,7 +112,7 @@ Each pick is the user's, from rendered sketches. Nothing official (ADR 0004).
 - [ ] 4.3 Pick the 4 Card fonts from sketches; bundle them as self-hosted files (no CDN). Fill the font registry.
 - [ ] 4.4 Pick the interface typeface; bundle it.
 - [ ] 4.5 Draw the 11 Energy Type icons in the chosen style.
-- [ ] 4.6 Draw the rarity-mark symbols and the built-in icon set.
+- [ ] 4.6 Draw the marks of the nine Rarities (Editor brief) and the built-in icon set.
 - [ ] 4.7 Sketch the v1 Ready-made Themes; the user picks the set; add them with versioned ids.
 - [ ] 4.8 Draw the five sample Artworks in the cut-paper style (`impeccable-asset-producer`).
 
