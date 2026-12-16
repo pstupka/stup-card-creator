@@ -1,9 +1,10 @@
 import type * as v from "valibot";
 import type { ElementDefinition } from "./element-definition";
 import type { Preset } from "./preset";
+import type { SampleCard } from "./sample-card";
 
 // A Card Family as the core Card model sees it (ADR 0008, ADR 0010). The core never names
-// a Family. The samples ADR 0010 also lists join the interface in the task that adds their type.
+// a Family.
 export interface Family {
     readonly id: string;
     // The Card Kinds of this Family, in the order the Kind picker shows them. A Family has at least one.
@@ -18,6 +19,9 @@ export interface Family {
     readonly elements: readonly ElementDefinition[];
     // Every Card Kind has at least one. Its first is the default, which new Cards start from.
     readonly presets: readonly Preset[];
+    // Every Card Kind has at least one, and its first gives new Cards their content. Every Preset
+    // has at least one too, which gives its slots their default content.
+    readonly samples: readonly SampleCard[];
 }
 
 // One message file: nested keys that end in strings.

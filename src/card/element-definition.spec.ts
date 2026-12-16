@@ -14,6 +14,7 @@ const testFamily = {
     settingsSchema: v.object({}),
     elements: [],
     presets: [],
+    samples: [],
 } as const satisfies Family;
 
 const nameDefinition = {

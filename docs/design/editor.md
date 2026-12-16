@@ -39,6 +39,8 @@ Weakness, Resistance and Retreat Cost (decided 2026-12-10):
 - Fernando: weak to Fire, resists Water (−30), Retreat 2.
 - Every Weakness prints the Modifier ×2 (decided 2026-12-13).
 
+The full content, with the Polish versions, Energy Costs and Rarities, is in `src/families/monster/samples.ts`. Fernando uses a second Monster Preset, `monster-ability`, since the default one has no Ability.
+
 ## Flow
 
 From the Landing page ([landing.md](landing.md)), "Make a StupCard" leads to the **Kind picker**, then the Editor.
@@ -97,7 +99,7 @@ From the Landing page ([landing.md](landing.md)), "Make a StupCard" leads to the
   - **Fun extras:** star rating with a label ("Naps ★★★★★"), which prints only its filled stars, never empty ones (decided 2026-12-16); Dex-style line *(M)* ("Length 30 cm · Weight 4 kg · Loves: boxes").
   - **Rarity marks** (decided 2026-12-16), drawn by us (`docs/adr/0004`). The colours are part of the mark, so the Theme doesn't change them: Common, black circle; Uncommon, black diamond; Rare, one black star; Double Rare, two black stars; Ultra Rare, two silver stars; Illustration Rare, one gold star; Special Illustration Rare, two gold stars; Hyper Rare, three gold stars; Promo, a star with "PROMO".
   - Parked for later: starburst, award rosette and round seal badges; washi tape; set number and credits line; stat bars; gift tag.
-- **Reset to Preset** is undoable instead of confirmed with a dialog. It puts back the Preset's Elements with their Placements and moves every other Element to the Set-aside tray (`docs/adr/0009`). A Preset Element that was deleted for good comes back with its default content, the Card Kind's sample (decided 2026-12-10).
+- **Reset to Preset** is undoable instead of confirmed with a dialog. It puts back the Preset's Elements with their Placements and moves every other Element to the Set-aside tray (`docs/adr/0009`). A Preset Element that was deleted for good comes back with its default content, from the sample Card made with that Preset (decided 2026-12-10).
 - **Phones:** the Kind picker and Content mode work, with the form stacked under the Card. Layout mode is simplified: tap to select, drag to move, and the floating bar's Remove and Reset. There are no resize or rotate handles on phones.
 
 ## States and ranges

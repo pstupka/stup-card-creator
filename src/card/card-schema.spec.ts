@@ -14,6 +14,7 @@ const petFamily = {
     settingsSchema: v.object({ indoor: v.boolean() }),
     elements: [],
     presets: [],
+    samples: [],
 } as const satisfies Family;
 
 const nameElement = {
