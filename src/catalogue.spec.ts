@@ -1,7 +1,8 @@
 import * as v from "valibot";
 import { describe, expect, it } from "vitest";
-import { placementSchema } from "@/card/placement";
-import { catalogue } from "@/catalogue";
+import type { ElementDefinition } from "@/card/element-definition";
+import { type Placement, placementSchema } from "@/card/placement";
+import { type Card, cardSchema, catalogue } from "@/catalogue";
 import { i18n, interfaceLanguages } from "@/i18n";
 
 describe("catalogue", () => {
@@ -17,7 +18,7 @@ describe("catalogue", () => {
         // Kinds that fit every Family belong in `elements/`, not in one Family's list.
         it("lists only Element kinds that name it in their Families", () => {
             const misplaced = family.elements.filter(
-                (definition) =>
+                (definition: ElementDefinition) =>
                     definition.families === "all" || !definition.families.includes(family.id),
             );
             expect(misplaced.map((definition) => definition.kind)).toEqual([]);
@@ -89,5 +90,38 @@ describe("catalogue", () => {
                 }),
         );
         expect(invalid.map((definition) => definition.kind)).toEqual([]);
+    });
+
+    it("builds a schema that reads a Monster Card with a shared and a Monster-only Element", () => {
+        const placement: Placement = {
+            x: 10,
+            y: 5,
+            width: 40,
+            height: 4,
+            rotation: 0,
+            layer: "text",
+            setAside: false,
+        };
+        const card: Card = {
+            schemaVersion: 1,
+            id: "card-1",
+            cardKind: "monster",
+            title: null,
+            familySettings: { trainerSubtype: null, energySubtype: null, energyType: "fire" },
+            language: "en",
+            theme: { readyMadeThemeId: "placeholder-v1", overrides: {} },
+            elements: [
+                { id: "element-1", kind: "name", content: { text: "Sir Snoozles" }, placement },
+                {
+                    id: "element-2",
+                    kind: "stage-strip",
+                    content: { stage: "basic", evolvesFrom: "" },
+                    placement,
+                },
+            ],
+            createdAt: 1_797_379_200_000,
+            updatedAt: 1_797_379_200_000,
+        };
+        expect(v.parse(cardSchema, card)).toEqual(card);
     });
 });

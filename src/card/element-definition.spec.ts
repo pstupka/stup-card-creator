@@ -11,6 +11,7 @@ const testFamily = {
     id: "test",
     cardKinds: ["only"],
     messages: {},
+    settingsSchema: v.object({}),
     elements: [],
 } as const satisfies Family;
 
