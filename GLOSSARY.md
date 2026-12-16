@@ -169,7 +169,7 @@ The neutral **Energy Type**, treated like any other **Energy Type**.
 _Avoid_: any, wildcard, normal
 
 **Energy Type defaults**:
-The starting name, icon, and frame color that picking an **Energy Type** gives a **Basic Energy**, and the starting frame color it gives a **Monster Card**. They are suggestions the user can change, not rules.
+The starting name, icon, and frame color that picking an **Energy Type** gives a **Basic Energy**, and the starting frame color it gives a **Monster Card**. The frame color is a solid **Fill**. They are suggestions the user can change, not rules.
 _Avoid_: energy preset, type preset, Energy Type set
 
 **Energy Cost**:
@@ -206,12 +206,16 @@ The language of the app's own screens, English or Polish, chosen once for the wh
 _Avoid_: locale, UI locale, app language
 
 **Theme**:
-A **Card**'s visual styling: frame color, background, and typography, given by a **Ready-made Theme** plus any of those the user changed.
+A **Card**'s visual styling: the **Fill** of its frame, the **Fill** of its background, and its **Card font**, given by a **Ready-made Theme** plus any of those the user changed.
 _Avoid_: skin, style
 
 **Ready-made Theme**:
 A named, never-changing set of **Theme** values offered for a **Card** to start from. A redesigned look is a new **Ready-made Theme**, never an edit of an old one.
 _Avoid_: preset, template, palette
+
+**Fill**:
+What a **Card**'s frame or background is painted with: a solid color or a holographic foil. It is part of the **Card**, so an **Export** shows it, unlike the **Showcase**'s holo shine.
+_Avoid_: paint, texture
 
 **Card font**:
 One of the fixed set of fonts a **Theme** can use for the words on a **Card**'s face. The app's own interface uses a separate typeface.
