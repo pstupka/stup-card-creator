@@ -56,6 +56,10 @@ _Avoid_: Tool Card, equipment, attachment
 A **Card** attached to a **Monster Card** to provide energy for paying **Energy Costs**; either **Basic Energy** or **Special Energy**.
 _Avoid_: mana, resource card
 
+**Energy Subtype**:
+The kind of **Energy Card**: **Basic Energy** or **Special Energy**.
+_Avoid_: energy kind, energy class
+
 **Basic Energy**:
 An **Energy Card** that provides one energy of a single **Energy Type** and has no **Effect**.
 _Avoid_: normal energy, plain energy

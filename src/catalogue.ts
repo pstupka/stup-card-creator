@@ -1,3 +1,4 @@
+import { type Card as AnyCard, createCardSchema } from "@/card/card-schema";
 import type { Catalogue } from "@/card/catalogue";
 import { sharedElements } from "@/elements";
 import { monsterFamily } from "@/families/monster";
@@ -9,11 +10,17 @@ const families = [monsterFamily] as const;
 type CatalogueFamily = (typeof families)[number];
 type FamilyId = CatalogueFamily["id"];
 
-// The app's catalogue: the shared Element kinds, then each Family's own.
-export const catalogue: Catalogue<FamilyId> = {
+// The app's catalogue: the shared Element kinds, then each Family's own. `satisfies` keeps the
+// exact type of each one, which the Card type below is made from.
+export const catalogue = {
     families,
     elements: [...sharedElements, ...families.flatMap((family) => family.elements)],
-};
+} satisfies Catalogue<FamilyId>;
+
+// A stored Card with the app's own Card Kinds, Element kinds and Family settings.
+export const cardSchema = createCardSchema(catalogue);
+
+export type Card = AnyCard<typeof catalogue>;
 
 // A Family missing a language's message file fails to compile here.
 type FamilyMessages<Language extends InterfaceLanguage> = {
