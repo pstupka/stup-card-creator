@@ -124,6 +124,34 @@ _Avoid_: border, frame (alone), outline
 A decorative **Element** of small motifs strewn across its box, from a fixed set of packs: sparkles, hearts, paw prints, confetti.
 _Avoid_: sticker pack, pattern, particles
 
+**Rarity**:
+How rare a **Card** in the Monster Family claims to be, picked by the user: Common, Uncommon, Rare, Double Rare, Ultra Rare, Illustration Rare, Special Illustration Rare, Hyper Rare, or Promo.
+_Avoid_: rank, tier
+
+**Rarity mark**:
+An **Element** showing the small symbol of one **Rarity**, such as a black circle for Common or three gold stars for Hyper Rare.
+_Avoid_: rarity icon, rarity symbol
+
+**Signature**:
+An **Element** printing a name in a handwriting style, as if someone had signed the **Card**.
+_Avoid_: autograph, handwriting
+
+**Date stamp**:
+An **Element** printing a date or a year as the user wrote it, such as "2026".
+_Avoid_: timestamp, year stamp, date (alone)
+
+**Serial number stamp**:
+An **Element** printing a **Card**'s made-up place in a limited run, such as "07/99".
+_Avoid_: set number, card number, serial (alone)
+
+**Star rating**:
+An **Element** with a label and a row of stars, such as "Naps ★★★★★".
+_Avoid_: score, stat bar, rank
+
+**Dex-style line**:
+An **Element** with one line of made-up facts about a **Card**'s subject, such as "Length 30 cm · Weight 4 kg · Loves: boxes".
+_Avoid_: info line, stats, Pokédex entry
+
 **Attack**:
 A named move on a **Monster Card** with an **Energy Cost**, optional damage, and optional effect text.
 _Avoid_: move, skill
