@@ -53,7 +53,7 @@ Plain TypeScript and Valibot, fully unit-tested. Read ADRs 0002, 0003, 0006, 000
 - [x] 1.11 Element content schemas: free text, built-in icon, corner sash badge.
 - [x] 1.12 Element content schemas: decorations (banner, speech and thought bubbles, divider, corner flourishes, inner frame, scatter packs).
 - [x] 1.13 Element content schemas: marks (rarity mark, signature, date stamp, serial number stamp) and fun extras (star rating, Dex-style line).
-- [ ] 1.14 Register every Element in the catalogue with its Families, as listed in the Editor brief. Test: every definition declares Families.
+- [x] 1.14 Register every Element in the catalogue with its Families, as listed in the Editor brief. Test: every definition declares Families.
 - [ ] 1.15 Font registry with stable ids (placeholder faces until 4.3).
 - [ ] 1.16 Ready-made Theme type, Theme overrides type, and a placeholder default Theme with a versioned id.
 - [ ] 1.17 Theme resolution: Ready-made Theme plus overrides, falling back to the default for an unknown id. Tests.

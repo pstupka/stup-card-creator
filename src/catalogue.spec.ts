@@ -24,6 +24,51 @@ describe("catalogue", () => {
         });
     });
 
+    // The v1 catalogue in the Editor brief. Cards store these kinds, so renaming or dropping one
+    // breaks saved Cards.
+    it("has every Element kind in the Editor brief, with the Families it fits", () => {
+        const familiesByKind = Object.fromEntries(
+            catalogue.elements.map((definition) => [definition.kind, definition.families]),
+        );
+        expect(familiesByKind).toEqual({
+            // Card parts
+            name: "all",
+            hp: ["monster"],
+            "stage-strip": ["monster"],
+            artwork: "all",
+            attack: ["monster"],
+            ability: ["monster"],
+            "weakness-resistance-retreat": ["monster"],
+            "energy-type-icon": ["monster"],
+            "energy-cost-row": ["monster"],
+            "flavor-text": "all",
+            effect: ["monster"],
+            "trainer-subtype-label": ["monster"],
+            // Basics
+            "free-text": "all",
+            "built-in-icon": "all",
+            picture: "all",
+            // Badge
+            "corner-sash": "all",
+            // Decorations
+            banner: "all",
+            "speech-bubble": "all",
+            "thought-bubble": "all",
+            divider: "all",
+            "corner-flourishes": "all",
+            "inner-frame": "all",
+            "scatter-pack": "all",
+            // Marks
+            "rarity-mark": ["monster"],
+            signature: "all",
+            "date-stamp": ["monster"],
+            "serial-number-stamp": "all",
+            // Fun extras
+            "star-rating": "all",
+            "dex-style-line": ["monster"],
+        });
+    });
+
     // Stored Elements name their definition by kind, so two definitions can't share one.
     it("has no two Element definitions with the same kind", () => {
         const kinds = catalogue.elements.map((definition) => definition.kind);
