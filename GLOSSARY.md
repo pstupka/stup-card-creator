@@ -213,6 +213,10 @@ _Avoid_: skin, style
 A named, never-changing set of **Theme** values offered for a **Card** to start from. A redesigned look is a new **Ready-made Theme**, never an edit of an old one.
 _Avoid_: preset, template, palette
 
+**Card font**:
+One of the fixed set of fonts a **Theme** can use for the words on a **Card**'s face. The app's own interface uses a separate typeface.
+_Avoid_: typeface (for a **Card**), font family
+
 ## Card face
 
 **Element**:
