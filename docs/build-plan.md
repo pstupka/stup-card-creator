@@ -59,7 +59,7 @@ Plain TypeScript and Valibot, fully unit-tested. Read ADRs 0002, 0003, 0006, 000
 - [x] 1.17 Theme resolution: Ready-made Theme plus overrides, falling back to the default for an unknown id. An override that is `undefined` counts as missing. Tests.
 - [x] 1.18 Card schema v1: id, Card Kind (field `cardKind`, so `kind` alone never means it), Card title (`null` follows the first name Element), Family settings (Monster: Trainer Subtype, Basic or Special, Energy Type), Card language (`en` or `pl`), Theme reference, Element list (content and Placement), timestamps, schema version. 1.21, 1.28 and 1.29 add the fields the resets need.
 - [x] 1.19 Read a stored Card: refuse one from a newer schema version, then validate. Tests. The migration runner (a chain of plain version-to-version functions, run before validation) waits for the first schema change after release (decided 2026-12-17).
-- [ ] 1.20 Drawing order: by Layer, then list order (ADR 0006). Tests.
+- [x] 1.20 Drawing order: by Layer, then list order (ADR 0006). Tests.
 - [ ] 1.21 Preset type, and one placeholder default Preset each for Monster, Trainer and Energy Cards.
 - [ ] 1.22 The five sample Cards as data in EN and PL (Editor brief, including Weakness, Resistance and Retreat). Test: each passes the Card schema in both languages.
 - [ ] 1.23 Create a Card from a Card Kind's sample and default Preset, in the Card language. Tests.
