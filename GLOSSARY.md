@@ -251,6 +251,10 @@ _Avoid_: arrangement, design
 A named starting set of **Elements** with their **Placements**, offered for one **Card Kind**, that a **Card** can start from or be reset to.
 _Avoid_: template, theme
 
+**Preset slot**:
+One place in a **Preset**: an **Element kind** and its **Placement**. The **Element** that fills it remembers it, so Reset to Preset knows where to put it back.
+_Avoid_: region, placeholder
+
 ## Workspace
 
 **Landing page**:

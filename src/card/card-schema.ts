@@ -21,6 +21,7 @@ export type CardElement<Definition extends ElementDefinition = ElementDefinition
         ? {
               id: string;
               kind: Definition["kind"];
+              presetSlot: string | null;
               content: v.InferOutput<Definition["contentSchema"]>;
               placement: Placement;
           }
@@ -30,6 +31,8 @@ function elementSchema(definition: ElementDefinition) {
     return v.object({
         id: idSchema,
         kind: v.literal(definition.kind),
+        // The slot of the Card's Preset this Element fills; null when it fills none.
+        presetSlot: v.nullable(idSchema),
         content: definition.contentSchema,
         placement: placementSchema,
     });
@@ -70,6 +73,9 @@ export function createCardSchema<C extends Catalogue>(catalogue: C) {
             readyMadeThemeId: idSchema,
             overrides: themeOverridesSchema,
         }),
+        // The Preset that Reset to Preset goes back to. Not checked against the catalogue, so a Preset
+        // can be dropped without making Cards unreadable: they reset to their Card Kind's default.
+        presetId: idSchema,
         // In form panel order, which is also the drawing order within a Layer (ADR 0006).
         elements: v.array(
             anyElementSchema as v.GenericSchema<unknown, CardElement<C["elements"][number]>>,

@@ -57,15 +57,15 @@ Plain TypeScript and Valibot, fully unit-tested. Read ADRs 0002, 0003, 0006, 000
 - [x] 1.15 Font registry with stable ids (placeholder faces until 4.3).
 - [x] 1.16 Ready-made Theme type, Theme overrides type, and a placeholder default Theme with a versioned id.
 - [x] 1.17 Theme resolution: Ready-made Theme plus overrides, falling back to the default for an unknown id. An override that is `undefined` counts as missing. Tests.
-- [x] 1.18 Card schema v1: id, Card Kind (field `cardKind`, so `kind` alone never means it), Card title (`null` follows the first name Element), Family settings (Monster: Trainer Subtype, Basic or Special, Energy Type), Card language (`en` or `pl`), Theme reference, Element list (content and Placement), timestamps, schema version. 1.21, 1.28 and 1.29 add the fields the resets need.
+- [x] 1.18 Card schema v1: id, Card Kind (field `cardKind`, so `kind` alone never means it), Card title (`null` follows the first name Element), Family settings (Monster: Trainer Subtype, Basic or Special, Energy Type), Card language (`en` or `pl`), Theme reference, Element list (content and Placement), timestamps, schema version. 1.21 adds the Preset fields, and 1.29 the spot where an added Element landed.
 - [x] 1.19 Read a stored Card: refuse one from a newer schema version, then validate. Tests. The migration runner (a chain of plain version-to-version functions, run before validation) waits for the first schema change after release (decided 2026-12-17).
 - [x] 1.20 Drawing order: by Layer, then list order (ADR 0006). Tests.
-- [ ] 1.21 Preset type, and one placeholder default Preset each for Monster, Trainer and Energy Cards.
+- [x] 1.21 Preset type, and one placeholder default Preset each for Monster, Trainer and Energy Cards.
 - [ ] 1.22 The five sample Cards as data in EN and PL (Editor brief, including Weakness, Resistance and Retreat). Test: each passes the Card schema in both languages.
 - [ ] 1.23 Create a Card from a Card Kind's sample and default Preset, in the Card language. Tests.
 - [ ] 1.24 Duplicate a Card: new id, and a typed Card title for the copy ("Sir Snoozles (2)"). The copy gets its own copies of its images under new Image ids, so deleting one Card never blanks the other (decided 2026-12-13). Tests.
 - [ ] 1.25 Energy Type defaults: apply on pick, in the Card language; on switch, replace only values still at the old default. Tests, including the "Spicy Juice" case.
-- [ ] 1.26 Add an Element: the Preset's spot for that kind, or centred at default size, at the end of the list. Refused when the Card already has 50 Elements, counting the tray; Reset to Preset is exempt (ADR 0011). Tests.
+- [ ] 1.26 Add an Element: the Preset's spot for that kind, or centred at default size, at the end of the list. One that lands in a free Preset slot fills that slot. Refused when the Card already has 50 Elements, counting the tray; Reset to Preset is exempt (ADR 0011). Tests.
 - [ ] 1.27 Set-aside tray: remove, put back (same Layer and list position), delete for good. Tests.
 - [ ] 1.28 Reset to Preset: Preset Elements back to their Placements, others to the tray, deleted Preset Elements back with sample content. Tests.
 - [ ] 1.29 Reset one Element to its Preset Placement, or to where it landed when added. Tests.
