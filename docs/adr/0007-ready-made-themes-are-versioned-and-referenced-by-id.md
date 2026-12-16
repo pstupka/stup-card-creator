@@ -12,3 +12,4 @@ A Card stores the id of its Ready-made Theme plus only the Theme values the user
 - The app's code must keep every Ready-made Theme and font it has ever shipped. Removing one is a breaking change to stored data and needs a migration.
 - A Card that names an unknown Theme id falls back to the default Ready-made Theme and keeps its own overrides. The same happens on import, with a Backup from a newer version of the app.
 - Energy Type defaults set the frame color as an override, not by switching the Ready-made Theme.
+- The frame and the background are each stored as a fill with its type: solid or holographic (decided 2026-12-16). Where this ADR says "frame color", read the frame's fill; Energy Type defaults set a solid one.

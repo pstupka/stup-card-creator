@@ -55,8 +55,8 @@ Plain TypeScript and Valibot, fully unit-tested. Read ADRs 0002, 0003, 0006, 000
 - [x] 1.13 Element content schemas: marks (rarity mark, signature, date stamp, serial number stamp) and fun extras (star rating, Dex-style line).
 - [x] 1.14 Register every Element in the catalogue with its Families, as listed in the Editor brief. Test: every definition declares Families.
 - [x] 1.15 Font registry with stable ids (placeholder faces until 4.3).
-- [ ] 1.16 Ready-made Theme type, Theme overrides type, and a placeholder default Theme with a versioned id.
-- [ ] 1.17 Theme resolution: Ready-made Theme plus overrides, falling back to the default for an unknown id. Tests.
+- [x] 1.16 Ready-made Theme type, Theme overrides type, and a placeholder default Theme with a versioned id.
+- [ ] 1.17 Theme resolution: Ready-made Theme plus overrides, falling back to the default for an unknown id. An override that is `undefined` counts as missing. Tests.
 - [ ] 1.18 Card schema v1: id, Card Kind (field `cardKind`, so `kind` alone never means it), Card title (`null` follows the first name Element), Family settings (Monster: Trainer Subtype, Basic or Special, Energy Type), Card language (`en` or `pl`), Theme reference, Element list (content and Placement), timestamps, schema version.
 - [ ] 1.19 Migration runner: a chain of plain version-to-version functions, then Valibot validation. Tests with a fake older version.
 - [ ] 1.20 Drawing order: by Layer, then list order (ADR 0006). Tests.
@@ -98,7 +98,7 @@ One Card component used by the Editor, Gallery, Landing, Showcase and Export.
 - [ ] 3.7 Render the corner sash, the built-in icon and the marks.
 - [ ] 3.8 Render decorations and scatter packs. Each scatter pack draws one fixed pattern, so a Card looks the same on every render (decided 2026-12-14).
 - [ ] 3.9 Render the star rating and the Dex-style line.
-- [ ] 3.10 Apply the resolved Theme: frame colour, background, font.
+- [ ] 3.10 Apply the resolved Theme: frame and background fills (solid, or a placeholder holographic), font.
 - [ ] 3.11 Overflow mark on text that doesn't fit, never silent clipping.
 - [ ] 3.13 Words printed on the Card face come from the message files, in the Card language, not the interface language.
 - [ ] 3.12 Playwright screenshot test of the five sample Cards.
@@ -113,7 +113,7 @@ Each pick is the user's, from rendered sketches. Nothing official (ADR 0004).
 - [ ] 4.4 Pick the interface typeface; bundle it.
 - [ ] 4.5 Draw the 11 Energy Type icons in the chosen style.
 - [ ] 4.6 Draw the marks of the nine Rarities (Editor brief) and the built-in icon set.
-- [ ] 4.7 Sketch the v1 Ready-made Themes; the user picks the set; add them with versioned ids.
+- [ ] 4.7 Sketch the v1 Ready-made Themes; the user picks the set; add them with versioned ids. Sketch the holographic fill too. Test: each shipped id keeps its exact values.
 - [ ] 4.8 Draw the five sample Artworks in the cut-paper style (`impeccable-asset-producer`).
 
 ## 5. Editor
@@ -143,7 +143,7 @@ Content mode:
 - [ ] 5.16 Clicking an Element on the Card scrolls to its section and focuses the first field.
 - [ ] 5.17 Element catalogue popover (Add), offering only Elements that fit the Card's Family. Disabled at 50 Elements, with the note from the Editor brief.
 - [ ] 5.18 "Set aside (n)" group in the form, with Put back and Delete.
-- [ ] 5.19 Theme popover: Ready-made Themes, then frame colour, background and font pickers.
+- [ ] 5.19 Theme popover: Ready-made Themes, then frame, background (each a colour or holographic) and font pickers.
 - [ ] 5.20 Reset to Preset in the top bar, undoable.
 
 Layout mode:

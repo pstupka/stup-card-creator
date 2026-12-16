@@ -1,6 +1,7 @@
 // The Card fonts, in the order the font picker shows them. Cards and Ready-made Themes store these
-// ids. Once Cards are saved, ids may be added but never renamed or dropped without a migration
-// (ADR 0007). They name no style, because the real faces aren't picked until task 4.3.
+// ids. Once Cards are saved, an id may be added with a new schema version, since an older app can't
+// read it, but never renamed or dropped without a migration (ADR 0007). They name no style, because
+// the real faces aren't picked until task 4.3.
 export const cardFontIds = ["card-font-1", "card-font-2", "card-font-3", "card-font-4"] as const;
 
 export type CardFontId = (typeof cardFontIds)[number];
