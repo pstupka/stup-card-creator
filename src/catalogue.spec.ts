@@ -1,5 +1,6 @@
 import * as v from "valibot";
 import { describe, expect, it } from "vitest";
+import { cardLanguages } from "@/card/card-language";
 import type { ElementDefinition } from "@/card/element-definition";
 import { type Placement, placementSchema } from "@/card/placement";
 import { type Card, cardSchema, catalogue } from "@/catalogue";
@@ -49,6 +50,46 @@ describe("catalogue", () => {
                 expect(Math.min(x, y)).toBeGreaterThanOrEqual(0);
                 expect(Math.max(x + width, y + height)).toBeLessThanOrEqual(100);
             });
+        });
+    });
+
+    describe.each(catalogue.families)("the $id Family's sample Cards", (family) => {
+        const samples = family.samples.flatMap((sample) =>
+            cardLanguages.map((language) => ({ id: sample[language].id, language, sample })),
+        );
+
+        it.each(samples)("$id passes the Card schema in $language", ({ language, sample }) => {
+            expect(v.parse(cardSchema, sample[language])).toEqual(sample[language]);
+            expect(sample[language].language).toBe(language);
+        });
+
+        it.each(family.samples)("$en.id differs between languages only in words", ({ en, pl }) => {
+            const withoutWords = (card: (typeof family.samples)[number]["en"]) => ({
+                ...card,
+                language: null,
+                elements: card.elements.map((element) => ({ ...element, content: null })),
+            });
+            expect(withoutWords(pl)).toEqual(withoutWords(en));
+        });
+
+        it("have no two with the same id", () => {
+            const ids = family.samples.map((sample) => sample.en.id);
+            expect(new Set(ids).size).toBe(ids.length);
+        });
+
+        it.each(family.cardKinds)("start with one in the default %s Preset", (cardKind) => {
+            const sample = family.samples.find(({ en }) => en.cardKind === cardKind);
+            const preset = family.presets.find((candidate) => candidate.cardKind === cardKind);
+            expect(sample?.en.presetId).toBe(preset?.id);
+        });
+
+        // Reset to Preset brings a deleted Element back with a sample's content, so every slot
+        // needs some.
+        it.each(family.presets)("have one that fills every slot of $id", ({ id, slots }) => {
+            const sample = family.samples.find(({ en }) => en.presetId === id);
+            expect(sample?.en.elements.map(({ kind, presetSlot }) => [presetSlot, kind])).toEqual(
+                slots.map((slot) => [slot.id, slot.kind]),
+            );
         });
     });
 

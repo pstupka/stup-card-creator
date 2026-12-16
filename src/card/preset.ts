@@ -12,7 +12,7 @@ export interface PresetSlot {
 }
 
 // A starting Layout for Cards of one Card Kind: which Elements they have, and where (ADR 0003,
-// ADR 0009). It holds no content: that comes from the Card Kind's sample.
+// ADR 0009). It holds no content: that comes from the sample Card made with it.
 export interface Preset {
     // Cards store this id.
     readonly id: string;

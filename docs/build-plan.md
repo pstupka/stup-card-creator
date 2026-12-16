@@ -61,13 +61,13 @@ Plain TypeScript and Valibot, fully unit-tested. Read ADRs 0002, 0003, 0006, 000
 - [x] 1.19 Read a stored Card: refuse one from a newer schema version, then validate. Tests. The migration runner (a chain of plain version-to-version functions, run before validation) waits for the first schema change after release (decided 2026-12-17).
 - [x] 1.20 Drawing order: by Layer, then list order (ADR 0006). Tests.
 - [x] 1.21 Preset type, and one placeholder default Preset each for Monster, Trainer and Energy Cards.
-- [ ] 1.22 The five sample Cards as data in EN and PL (Editor brief, including Weakness, Resistance and Retreat). Test: each passes the Card schema in both languages.
-- [ ] 1.23 Create a Card from a Card Kind's sample and default Preset, in the Card language. Tests.
+- [x] 1.22 The five sample Cards as data in EN and PL (Editor brief, including Weakness, Resistance and Retreat). Test: each passes the Card schema in both languages.
+- [ ] 1.23 Create a Card from a Card Kind's sample and default Preset, in the Card language. It's a deep copy, so editing it never changes the sample. Tests.
 - [ ] 1.24 Duplicate a Card: new id, and a typed Card title for the copy ("Sir Snoozles (2)"). The copy gets its own copies of its images under new Image ids, so deleting one Card never blanks the other (decided 2026-12-13). Tests.
-- [ ] 1.25 Energy Type defaults: apply on pick, in the Card language; on switch, replace only values still at the old default. Tests, including the "Spicy Juice" case.
+- [ ] 1.25 Energy Type defaults: apply on pick, in the Card language; on switch, replace only values still at the old default. The Monster samples get their Energy Type's frame colour. Tests, including the "Spicy Juice" case.
 - [ ] 1.26 Add an Element: the Preset's spot for that kind, or centred at default size, at the end of the list. One that lands in a free Preset slot fills that slot. Refused when the Card already has 50 Elements, counting the tray; Reset to Preset is exempt (ADR 0011). Tests.
 - [ ] 1.27 Set-aside tray: remove, put back (same Layer and list position), delete for good. Tests.
-- [ ] 1.28 Reset to Preset: Preset Elements back to their Placements, others to the tray, deleted Preset Elements back with sample content. Tests.
+- [ ] 1.28 Reset to Preset: Preset Elements back to their Placements, others to the tray, deleted Preset Elements back with the content of the sample made with that Preset. Tests.
 - [ ] 1.29 Reset one Element to its Preset Placement, or to where it landed when added. Tests.
 
 ## 2. Storage and Backup
@@ -122,7 +122,7 @@ Read `docs/design/editor.md` and `direction.md`. Each UI task goes through `impe
 
 Shell:
 - [ ] 5.0 Polish interface terminology list (StupCard, Gallery, Editor, Layout mode, Set-aside tray…), agreed with the user before PL copy is written. Kept beside `GLOSSARY.md`.
-- [ ] 5.1 Kind picker: the three sample Cards on the mat; a click creates the Card and opens the Editor.
+- [ ] 5.1 Kind picker: the three sample Cards on the mat; a click creates the Card and opens the Editor. The samples follow the interface language.
 - [ ] 5.2 Editor page frame: top bar, form panel on the left, the mat with the Card scaled to fit.
 - [ ] 5.3 Top bar buttons, icon over label, with Export PNG as the tangerine block (not wired yet).
 - [ ] 5.4 Undo/Redo history in the store, with toolbar buttons and keyboard shortcuts. Tests.
@@ -192,7 +192,7 @@ Read `docs/design/landing.md`. The layout is locked; don't rerun concepts.
 
 - [ ] 7.1 Top bar: wordmark, and "Your StupCards (n)" when Cards exist.
 - [ ] 7.2 Headline with the tilted "card." sticker, and the summary line.
-- [ ] 7.3 Card row: the five sample Cards, slightly tilted, tilting on hover.
+- [ ] 7.3 Card row: the five sample Cards, slightly tilted, tilting on hover. The samples follow the interface language.
 - [ ] 7.4 "Who's next?" slot, leading to the Kind picker.
 - [ ] 7.5 Footer line.
 - [ ] 7.6 Responsive layout; both actions stay in the first viewport.
