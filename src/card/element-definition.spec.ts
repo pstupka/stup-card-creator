@@ -13,6 +13,7 @@ const testFamily = {
     messages: {},
     settingsSchema: v.object({}),
     elements: [],
+    presets: [],
 } as const satisfies Family;
 
 const nameDefinition = {

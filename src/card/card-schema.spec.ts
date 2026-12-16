@@ -13,6 +13,7 @@ const petFamily = {
     messages: {},
     settingsSchema: v.object({ indoor: v.boolean() }),
     elements: [],
+    presets: [],
 } as const satisfies Family;
 
 const nameElement = {
@@ -56,9 +57,16 @@ const card: Card<typeof catalogue> = {
     familySettings: { indoor: true },
     language: "pl",
     theme: { readyMadeThemeId: "placeholder-v1", overrides: { font: "card-font-2" } },
+    presetId: "cat-classic",
     elements: [
-        { id: "element-1", kind: "name", content: { text: "Sir Snoozles" }, placement },
-        { id: "element-2", kind: "lives", content: { count: 9 }, placement },
+        {
+            id: "element-1",
+            kind: "name",
+            presetSlot: "name",
+            content: { text: "Sir Snoozles" },
+            placement,
+        },
+        { id: "element-2", kind: "lives", presetSlot: null, content: { count: 9 }, placement },
     ],
     createdAt: 1_797_379_200_000,
     updatedAt: 1_797_379_260_000,
@@ -67,7 +75,7 @@ const card: Card<typeof catalogue> = {
 const isValid = (value: unknown) => v.is(schema, value);
 const withElement = (element: object) => ({
     ...card,
-    elements: [{ id: "element-1", placement, ...element }],
+    elements: [{ id: "element-1", presetSlot: null, placement, ...element }],
 });
 
 describe("Card schema", () => {
@@ -93,6 +101,11 @@ describe("Card schema", () => {
     it("accepts a Ready-made Theme id the app doesn't know", () => {
         const theme = { readyMadeThemeId: "from-the-future-v9", overrides: {} };
         expect(isValid({ ...card, theme })).toBe(true);
+    });
+
+    // Such a Card resets to its Card Kind's default Preset, so it must load.
+    it("accepts a Preset id the app doesn't know", () => {
+        expect(isValid({ ...card, presetId: "dropped-preset" })).toBe(true);
     });
 
     it("rejects a Card from another schema version", () => {

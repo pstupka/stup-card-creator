@@ -3,6 +3,7 @@ import { monsterElements } from "./elements";
 import { monsterFamilyId } from "./id";
 import en from "./messages/en";
 import pl from "./messages/pl";
+import { monsterPresets } from "./presets";
 import { monsterSettingsSchema } from "./settings";
 
 export { energyTypes, type EnergyType } from "./energy-types";
@@ -26,4 +27,5 @@ export const monsterFamily = {
     messages: { en, pl },
     settingsSchema: monsterSettingsSchema,
     elements: monsterElements,
+    presets: monsterPresets,
 } as const satisfies Family;

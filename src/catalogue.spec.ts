@@ -23,6 +23,33 @@ describe("catalogue", () => {
             );
             expect(misplaced.map((definition) => definition.kind)).toEqual([]);
         });
+
+        it("has a Preset for each of its Card Kinds, and none for any other", () => {
+            const presetKinds = new Set(family.presets.map((preset) => preset.cardKind));
+            expect(presetKinds).toEqual(new Set(family.cardKinds));
+        });
+
+        describe.each(family.presets)("Preset $id", ({ slots }) => {
+            // Elements store their slot's id, so two slots can't share one.
+            it("has no two slots with the same id", () => {
+                expect(new Set(slots.map((slot) => slot.id)).size).toBe(slots.length);
+            });
+
+            it.each(slots)("has a $id slot for a fitting Element, on the card face", (slot) => {
+                const definition: ElementDefinition | undefined = catalogue.elements.find(
+                    ({ kind }) => kind === slot.kind,
+                );
+                expect(
+                    definition?.families === "all" || definition?.families.includes(family.id),
+                ).toBe(true);
+
+                const { x, y, width, height, setAside } = slot.placement;
+                expect(v.is(placementSchema, slot.placement)).toBe(true);
+                expect(setAside).toBe(false);
+                expect(Math.min(x, y)).toBeGreaterThanOrEqual(0);
+                expect(Math.max(x + width, y + height)).toBeLessThanOrEqual(100);
+            });
+        });
     });
 
     // The v1 catalogue in the Editor brief. Cards store these kinds, so renaming or dropping one
@@ -70,6 +97,12 @@ describe("catalogue", () => {
         });
     });
 
+    // Cards store their Preset's id, so two Presets can't share one.
+    it("has no two Presets with the same id", () => {
+        const ids = catalogue.families.flatMap(({ presets }) => presets.map(({ id }) => id));
+        expect(new Set(ids).size).toBe(ids.length);
+    });
+
     // Stored Elements name their definition by kind, so two definitions can't share one.
     it("has no two Element definitions with the same kind", () => {
         const kinds = catalogue.elements.map((definition) => definition.kind);
@@ -110,11 +143,19 @@ describe("catalogue", () => {
             familySettings: { trainerSubtype: null, energySubtype: null, energyType: "fire" },
             language: "en",
             theme: { readyMadeThemeId: "placeholder-v1", overrides: {} },
+            presetId: "monster-classic",
             elements: [
-                { id: "element-1", kind: "name", content: { text: "Sir Snoozles" }, placement },
+                {
+                    id: "element-1",
+                    kind: "name",
+                    presetSlot: "name",
+                    content: { text: "Sir Snoozles" },
+                    placement,
+                },
                 {
                     id: "element-2",
                     kind: "stage-strip",
+                    presetSlot: "stage",
                     content: { stage: "basic", evolvesFrom: "" },
                     placement,
                 },
