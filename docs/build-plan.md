@@ -58,7 +58,7 @@ Plain TypeScript and Valibot, fully unit-tested. Read ADRs 0002, 0003, 0006, 000
 - [x] 1.16 Ready-made Theme type, Theme overrides type, and a placeholder default Theme with a versioned id.
 - [x] 1.17 Theme resolution: Ready-made Theme plus overrides, falling back to the default for an unknown id. An override that is `undefined` counts as missing. Tests.
 - [x] 1.18 Card schema v1: id, Card Kind (field `cardKind`, so `kind` alone never means it), Card title (`null` follows the first name Element), Family settings (Monster: Trainer Subtype, Basic or Special, Energy Type), Card language (`en` or `pl`), Theme reference, Element list (content and Placement), timestamps, schema version. 1.21, 1.28 and 1.29 add the fields the resets need.
-- [ ] 1.19 Migration runner: a chain of plain version-to-version functions, then Valibot validation. Tests with a fake older version.
+- [x] 1.19 Read a stored Card: refuse one from a newer schema version, then validate. Tests. The migration runner (a chain of plain version-to-version functions, run before validation) waits for the first schema change after release (decided 2026-12-17).
 - [ ] 1.20 Drawing order: by Layer, then list order (ADR 0006). Tests.
 - [ ] 1.21 Preset type, and one placeholder default Preset each for Monster, Trainer and Energy Cards.
 - [ ] 1.22 The five sample Cards as data in EN and PL (Editor brief, including Weakness, Resistance and Retreat). Test: each passes the Card schema in both languages.
@@ -76,12 +76,12 @@ Read ADR 0001 and the Gallery brief.
 
 - [ ] 2.1 Dexie database: Cards table and image Blob table, with a version number.
 - [ ] 2.2 Card repository: save, load, list most recently edited first, delete. Tests with `fake-indexeddb`.
-- [ ] 2.3 Run migrations when a Card loads. Test that loads previous-version data.
+- [ ] 2.3 Read every loaded Card through `readCard` (1.19). Tests for a newer-version and an unreadable Card.
 - [ ] 2.4 Request `navigator.storage.persist()` on the first save.
 - [ ] 2.5 Turn `QuotaExceededError` into a typed storage-full error. Tests.
 - [ ] 2.6 Pinia store for the open Card with debounced autosave and a saved/saving/error state.
 - [ ] 2.7 Backup export: JSON with format version, Cards and embedded images. Tests.
-- [ ] 2.8 Backup import: validate and migrate; invalid-file and newer-version errors. Tests.
+- [ ] 2.8 Backup import: read each Card through `readCard`; invalid-file and newer-version errors. Tests.
 - [ ] 2.9 Backup import conflicts: an existing Card id is added as a copy, never overwritten. Tests.
 - [ ] 2.10 Save and load the interface language preference; first visit follows the browser language.
 
@@ -225,3 +225,4 @@ Read `docs/design/showcase.md`.
 - [ ] 9.3 Deploy to the hosting picked in Open questions.
 - [ ] 9.4 Formal EUIPO and UPRP trademark search before any public launch (Landing brief).
 - [ ] 9.5 Full PL copy review by the user across every screen and state.
+- [ ] 9.6 At release, save a frozen v1 Card as a test fixture (ADR 0010). Every later migration is tested against it.
